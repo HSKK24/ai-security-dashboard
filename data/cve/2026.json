@@ -1,146 +1,29 @@
 [
   {
-    "id": "CVE-2026-138033",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138033",
-    "descriptionEn": "mcp-video-analyzer 0.2.0 before 0.10.1 contains a server-side request forgery vulnerability that allows attackers to reach internal addresses by supplying any http(s) URL ending in a video extension. Attackers can use prompt injection to make tools like get_frames fetch loopback, private, or cloud metadata addresses directly or via redirects, writing responses to disk or returning rendered screenshots.",
-    "summaryJa": "mcp-video-analyzer 0.2.0から0.10.1未満のバージョンには、サーバサイドリクエストフォージェリ (SSRF) の脆弱性が存在します。攻撃者は、ビデオ拡張子で終わる任意のHTTP(S) URLを供給することで、内部アドレスに到達可能です。この脆弱性を悪用し、プロンプトインジェクションを用いて、`get_frames`のようなツールにループバック、プライベート、またはクラウドのメタデータアドレスをフェッチさせ、その応答をディスクに書き込むか、レンダリングされたスクリーンショットとして返すことができます。",
-    "category": "prompt-injection",
-    "cvssScore": 6.1,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-11-27T20:18:19.153Z",
-    "lastModifiedAt": "2026-11-27T20:18:19.153Z",
-    "fetchedAt": "2026-11-29T02:43:14.259Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-138028",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138028",
-    "descriptionEn": "Bagel (bagel-mcp) before 2.5.5 contains an argument injection vulnerability in RsyncFilesToLocalDirectory that allows attackers to inject rsync options because only --quiet and --log-format values are rejected. Attackers who influence the LLM through prompt-injected content can trigger run_pipeline with -e/--rsh or --rsync-path options to execute commands as the Bagel server process.",
-    "summaryJa": "Bagel (bagel-mcp)のバージョン2.5.5より前に、RsyncFilesToLocalDirectory関数における引数インジェクションの脆弱性が存在します。攻撃者はプロンプトインジェクションによりLLMに影響を与え、-e/--rshや--rsync-pathといったrsyncオプションを注入することで、Bagelサーバープロセスとして任意のコマンドを実行できる可能性があります。",
-    "category": "prompt-injection",
-    "cvssScore": 7.5,
-    "severity": "HIGH",
-    "publishedAt": "2026-11-27T20:18:18.337Z",
-    "lastModifiedAt": "2026-11-27T20:18:18.337Z",
-    "fetchedAt": "2026-11-29T02:43:14.259Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-138027",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138027",
-    "descriptionEn": "Bagel (bagel-mcp) before 2.5.5 exposes unsandboxed DuckDB SQL execution through the read-only annotated query_messages MCP tool, allowing file access and network requests. Attackers who prompt-inject the driving LLM via recorded logs or topics can invoke read_csv_auto, COPY TO, or httpfs to read and write files and perform server-side request forgery.",
-    "summaryJa": "Bagel (bagel-mcp)のバージョン2.5.5より前において、サンドボックス化されていないDuckDB SQL実行が、読み取り専用のquery_messages MCPツールを介して公開されています。攻撃者は、記録されたログやトピックを通じて駆動するLLMにプロンプトインジェクションを行うことで、read_csv_auto、COPY TO、またはhttpfsを呼び出し、ファイルへのアクセスやネットワークリクエストを実行できます。これにより、ファイルの読み書きやサーバサイドリクエストフォージェリ（SSRF）が可能になります。",
-    "category": "prompt-injection",
-    "cvssScore": 7.5,
-    "severity": "HIGH",
-    "publishedAt": "2026-11-27T20:18:18.177Z",
-    "lastModifiedAt": "2026-11-27T20:18:18.177Z",
-    "fetchedAt": "2026-11-29T02:43:14.259Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-137684",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137684",
-    "descriptionEn": "A security flaw has been discovered in eosphoros-ai DB-GPT up to 0.8.3. This affects the function editor_sql_run of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor SQL Run API. Performing a manipulation of the argument db_name results in authorization bypass. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The pull request to fix this issue awaits acceptance.",
-    "summaryJa": "eosphoros-ai DB-GPTのバージョン0.8.3以前に認証バイパスの脆弱性が発見されました。この脆弱性は、Editor SQL Run APIの`editor_sql_run`関数において、`db_name`引数を操作することで引き起こされます。リモートの攻撃者によって悪用される可能性があり、公開されたエクスプロイトも存在します。",
-    "category": "ai-library",
-    "cvssScore": 7.3,
-    "severity": "HIGH",
-    "publishedAt": "2026-11-27T17:17:56.900Z",
-    "lastModifiedAt": "2026-11-27T17:17:57.057Z",
-    "fetchedAt": "2026-11-29T02:43:14.259Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-137683",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137683",
-    "descriptionEn": "A vulnerability was identified in eosphoros-ai DB-GPT up to 0.8.3. The impacted element is the function get_editor_tables of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor API. Such manipulation of the argument db_name leads to improper access controls. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure.",
+    "id": "CVE-2026-136453",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-136453",
+    "descriptionEn": "browser-use before 1.0.0 contains an allowlist bypass vulnerability in the SecurityWatchdog's _is_url_match function that allows attackers to bypass domain restrictions by exploiting a raw-string startswith() comparison instead of parsed hostname validation. Attackers can craft URLs using userinfo injection or domain prefix confusion (e.g. example.com@attacker.com or example.com.attacker.com) to redirect an LLM-controlled navigation to an arbitrary host, exfiltrating sensitive data such as secrets embedded in the URL to an attacker-controlled endpoint.",
     "summaryJa": null,
     "category": null,
-    "cvssScore": 5.3,
+    "cvssScore": 6.5,
     "severity": "MEDIUM",
-    "publishedAt": "2026-11-27T05:19:02.557Z",
-    "lastModifiedAt": "2026-11-27T17:17:56.747Z",
-    "fetchedAt": "2026-11-29T02:43:14.259Z",
+    "publishedAt": "2026-11-24T20:18:53.670Z",
+    "lastModifiedAt": "2026-11-28T16:16:45.640Z",
+    "fetchedAt": "2026-11-30T03:00:52.035Z",
     "llmStatus": "failed"
-  },
-  {
-    "id": "CVE-2026-137682",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137682",
-    "descriptionEn": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.2. The affected element is the function editor_sql_run of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py. This manipulation of the argument db_name causes improper access controls. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.",
-    "summaryJa": "eosphoros-ai DB-GPTのバージョン0.8.2までの製品において、`packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py`ファイルの`editor_sql_run`関数に脆弱性が存在します。`db_name`引数の不適切な操作により、アクセス制御の不備が生じ、リモートからの攻撃が可能です。本脆弱性はすでに公開されており、修正パッチはまだ適用されていません。",
-    "category": "other",
-    "cvssScore": 5.3,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-11-27T05:19:02.347Z",
-    "lastModifiedAt": "2026-11-27T05:19:02.503Z",
-    "fetchedAt": "2026-11-28T03:37:21.929Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-137681",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137681",
-    "descriptionEn": "A vulnerability was found in eosphoros-ai DB-GPT up to 0.8.2. Impacted is the function _react_agent_stream_impl of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/agentic_data_api.py of the component Agentic Data API React Agent. The manipulation of the argument database_name results in authorization bypass. The attack can be executed remotely. The exploit has been made public and could be used. Upgrading to version 0.8.3 is recommended to address this issue. The patch is identified as 61a0460e363552e2e9722905605c86622a216d40. The affected component should be upgraded.",
-    "summaryJa": "eosphoros-ai DB-GPTのバージョン0.8.2以前において、Agentic Data API React Agentコンポーネントの_react_agent_stream_impl関数に脆弱性が確認されました。database_name引数の操作により認証バイパスが可能となり、リモートからの攻撃に利用される可能性があります。この問題に対処するため、バージョン0.8.3へのアップグレードが推奨されます。",
-    "category": "ai-library",
-    "cvssScore": 5.3,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-11-27T05:19:02.137Z",
-    "lastModifiedAt": "2026-11-27T05:19:02.290Z",
-    "fetchedAt": "2026-11-28T03:37:21.929Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-132257",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-132257",
-    "descriptionEn": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From versions 0.6.23 and above, before 0.8.0, AutoGPT Platform ships a hardcoded default Fernet encryption key in backend/.env.default, which encrypts every user's OAuth tokens, API keys, and integration credentials in the User.integrations column. Anyone with read access to the database of a deployment using the default key can decrypt the stored credentials. This issue is fixed in version 0.8.0.",
-    "summaryJa": "AutoGPT Platformのバージョン0.6.23から0.8.0未満において、バックエンドのデフォルト設定ファイル（.env.default）にハードコードされたFernet暗号化キーが含まれていました。この脆弱性により、データベースへの読み取りアクセス権を持つ攻撃者は、ユーザーのOAuthトークン、APIキー、および統合クレデンシャルを復号化することが可能でした。この問題はバージョン0.8.0で修正されています。",
-    "category": "ai-library",
-    "cvssScore": 8.2,
-    "severity": "HIGH",
-    "publishedAt": "2026-11-23T23:17:04.380Z",
-    "lastModifiedAt": "2026-11-24T17:18:15.677Z",
-    "fetchedAt": "2026-11-25T04:39:30.827Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-131645",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131645",
-    "descriptionEn": "The Kognetiks Chatbot plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.5.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The TeX payload survives WordPress core comment kses intact because it contains no HTML tags, and MathJax is active on fresh installs by default due to the 'chatbot_chatgpt_enable_mathjax' option defaulting to 'Yes' with no page or shortcode presence guard on enqueue.",
-    "summaryJa": "WordPress向けKognetiks Chatbotプラグインのバージョン2.5.9以前に、保存型DOM-Based Cross-Site Scripting (XSS) の脆弱性が存在します。入力値のサニタイズと出力値のエスケープが不十分なため、非認証の攻撃者が'comment'パラメータを介して任意のウェブスクリプトを注入し、ユーザーが該当ページにアクセスした際に実行される可能性があります。この脆弱性は、TeXペイロードがWordPressのコメントフィルタリングを回避し、MathJaxがデフォルトで有効な環境で悪用されうる点が特筆されています。",
-    "category": "other",
-    "cvssScore": 7.2,
-    "severity": "HIGH",
-    "publishedAt": "2026-11-20T08:18:30.227Z",
-    "lastModifiedAt": "2026-11-20T17:18:12.333Z",
-    "fetchedAt": "2026-11-22T01:44:27.168Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-99742",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99742",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mempolicy: charge shared policy nodes\n\nAny local user can bypass memory.max with mbind() on a tmpfs file, and\nallocate unbounded kernel memory.\n\nmbind() sets a NUMA memory policy for a range of a mapping. If the\nmapping is of a shmem and friends, the kernel also stores the policy on\nthe inode, in a tree with one entry per range of the file.\n\nEach mbind() on a single page of a mapping can add one shared policy node\n(struct sp_node) and one struct mempolicy to that tree. They outlive the\nmapping and stay around until the inode is destroyed. The tree is not\nbounded by the file size, so the file can be empty.\n\nMemory that user space can allocate must be charged to a memory cgroup. A\nslab cache does that for all of its objects if it is created with\nSLAB_ACCOUNT. numa_policy_init() creates the slab caches for both\nstructs without SLAB_ACCOUNT, so they are not charged to any cgroup.\n\nReproduced with mbind() on single pages of an empty tmpfs file, from a\ncgroup with memory.max=8M: the global OOM killer killed tasks owned by\nroot, and the machine panicked.\n\nFix this by creating both caches with SLAB_ACCOUNT. This change implies\nthat mbind() can now fail when running into memcg limits. Further,\nthe policy_cache also serves task and VMA policies, so they are\nsimilarly accounted now.\n\nNote that per-file limits are not really helpful, as the user could\nsimply use many files; having limits per user is tricky as well.\n\nFix generated by an LLM and submitted by Chris Mason in private.\n\n[ david: smaller description tweaks ]",
-    "summaryJa": "Linuxカーネルのmm/mempolicyコンポーネントにおいて、ローカルユーザーがtmpfsファイルに対してmbind()システムコールを使用することで、memory.maxの制限を回避し、無制限のカーネルメモリを割り当てられる脆弱性が存在します。これは、共有メモリポリシーノードがSLAB_ACCOUNTなしで作成されたため、メモリcgroupによって適切に課金されなかったことに起因します。本脆弱性によりシステムがパニックに陥る可能性があり、SLAB_ACCOUNTを有効にすることで修正されました。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-11-20T06:18:11.970Z",
-    "lastModifiedAt": "2026-11-23T08:18:14.510Z",
-    "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99662",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99662",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/gup: fix out-of-bounds write for nr_pages == 0 in GUP-fast\n\nWith nr_pages == 0, GUP-fast still enters its page table walk and can\nwrite past the caller's page array. The old end <= start check caught\nempty ranges, but was replaced with an overflow check.\n\nUsers such as OrangeFS can pass a zero page count derived from a\nuserspace-supplied length. So let's return zero for nr_pages == 0 before\nstarting the walk, just like GUP-slow.\n\nFix generated by an LLM and sent by Chris Mason in private.\n\n[ david: simplify description ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのGUP-fast機能において、nr_pagesが0の場合でもページテーブルウォークが実行され、呼び出し元のページ配列を越えて書き込みが発生する境界外書き込みの脆弱性が存在しました。この問題は、ページウォークを開始する前にnr_pagesが0であればゼロを返すことで解決されました。",
+    "category": "other",
     "cvssScore": 7.8,
     "severity": "HIGH",
     "publishedAt": "2026-11-20T06:18:00.327Z",
     "lastModifiedAt": "2026-11-23T08:18:07.357Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99659",
@@ -153,7 +36,7 @@
     "publishedAt": "2026-11-20T06:17:59.937Z",
     "lastModifiedAt": "2026-11-23T08:18:06.980Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-99658",
@@ -166,72 +49,72 @@
     "publishedAt": "2026-11-20T06:17:59.807Z",
     "lastModifiedAt": "2026-11-23T08:18:06.857Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-99657",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99657",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mmu_notifier: set ->mm only after mmgrab()\n\nRadeon uses a non-NULL notifier->mm to decide whether to call\nmmu_interval_notifier_remove() when freeing a buffer object.\n__mmu_interval_notifier_insert() sets ->mm before validating the range,\nso a wrapping userptr range can leave ->mm set after insertion fails.\nCleanup then tries to remove an unregistered notifier for which no mm\nreference was acquired.\n\nSet ->mm only after mmgrab(), once insertion can no longer fail. While\nwe could fix radeon's code instead, setting ->mm on success only makes\nthe code more robust.\n\nFix generated by an LLM and sent by Chris Mason in private.\n\n[ david: simplify description ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルの`mm/mmu_notifier`において、`__mmu_interval_notifier_insert()`が不正なユーザーポインタ範囲で失敗した場合でも`notifier->mm`が設定されたままになる脆弱性がありました。これにより、Radeonドライバーが未登録のnotifierに対して削除を試み、`mm`参照がない状態でエラーを引き起こす可能性がありました。この問題は、`mmgrab()`が成功し挿入が確実に完了した後にのみ`->mm`を設定することで解決されました。",
+    "category": "other",
     "cvssScore": 7.8,
     "severity": "HIGH",
     "publishedAt": "2026-11-20T06:17:59.677Z",
     "lastModifiedAt": "2026-11-23T08:18:06.713Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99655",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99655",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/memory: reject remote COW faults on PFN mappings\n\nWhen handling a COW fault without a normal source page (PFN mappings),\n__wp_page_copy_user() copies from the faulting user address. For remote\nfaults, this accesses the wrong address space, resulting in wrong data\ngetting copied.\n\nFor example, user_events updates an enable bit in the registering\nprocess's memory. If that memory needs to be faulted in,\nuser_event_enabler_fault_fixup() calls fixup_user_fault() from a work\nitem. Placing the enable bit in a private PFN mapping can trigger this\nremote COW path.\n\nReject these faults with VM_FAULT_SIGBUS when the target mm differs from\ncurrent->mm: remote faults. Ordinary (non-PFN) mappings are not affected.\n\nThe user-address copy dates back to commit 6aab341e0a28 (\"mm: re-architect\nthe VM_UNPAGED logic\"); likely, actual ways to get remote faults in\nthere on COW PFN mappings appeared afterwards. But the fix is simple and\nstraight forward.\n\nFix generated by an LLM and sent by Chris Mason in private.\n\n[ david: simplify comment and description ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのmm/memoryサブシステムにおいて、PFNマッピングに対するリモートのCopy-On-Write (COW) フォールト処理に脆弱性が存在します。__wp_page_copy_user()関数が、本来のソースページがないリモートCOWフォールトを処理する際、間違ったアドレス空間からデータをコピーし、不正なデータコピーを引き起こします。本脆弱性は、ターゲットのmmがcurrent->mmと異なる場合に、これらのフォールトをVM_FAULT_SIGBUSで拒否することで対処されました。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-20T06:17:59.410Z",
     "lastModifiedAt": "2026-11-23T08:18:06.467Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99654",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99654",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm: fix unmap_mapping_range() beyond 4 GiB on 32-bit\n\nCommit 9eab0421fa94 (\"mm: fix unmap_mapping_range high bits shift bug\")\nmade holebegin and holelen unsigned before they are shifted, by casting\nthem to pgoff_t. That is an unsigned long: on a 32-bit kernel the cast\ncuts off the upper half of the two loff_t values, so a hole which begins\nat 4 GiB or beyond is taken for one in the first 4 GiB of the file.\n\ntruncate_pagecache() passes the new size of the file and asks for private\nCOWed pages to be unmapped as well. If a file of 6 GiB is truncated to\n5 GiB, everything from 1 GiB on is unmapped, and what a process has\nwritten to a private mapping of the range between 1 GiB and 5 GiB is\nlost: it reads the contents of the file again.\n\nWhere the range has an end, the wrong range is unmapped instead of the\nright one. The page cache copes with that, as it unmaps every folio that\nit removes. The callers which only have unmap_mapping_range() to get\nrid of user mappings do not, for example drm_vma_node_unmap(), whose fake\noffsets reach beyond 4 GiB on 32-bit, and revoke_iomem() with physical\naddresses of more than 32 bits.\n\nCast to u64 instead. Nothing changes for 64-bit kernels.\n\nFix generated by an LLM and sent by Josef Bacik in private.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのmmサブシステムにおけるunmap_mapping_range()関数に、32ビットシステムで4 GiBを超えるファイル範囲を処理する際の脆弱性が存在します。以前のコミットにより、holebeginとholelenがpgoff_tにキャストされる際に上位ビットが切り捨てられ、メモリマップの不正確なアンマップが発生し、COWページでデータ損失につながる可能性がありました。この問題は、u64にキャストすることで解決されました。",
+    "category": "other",
     "cvssScore": 7.8,
     "severity": "HIGH",
     "publishedAt": "2026-11-20T06:17:59.243Z",
     "lastModifiedAt": "2026-11-23T08:18:06.310Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99653",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99653",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm: fix unkillable fault loop on MAP_DROPPABLE memory\n\nhandle_mm_fault() suppresses VM_FAULT_OOM for VM_DROPPABLE mappings.\n\nFor user-mode faults, pending signals are processed before retrying the\naccess. Kernel-mode faults on user buffers instead return directly to\nthe faulting instruction.\n\nWith persistent allocation failures (esp. memcg limits), a syscall,\nsuch as write(), can therefore loop while not dropping locks.\n\nOnly suppress VM_FAULT_OOM when FAULT_FLAG_USER is set, allowing\nkernel-mode faults and GUP to fail and signal allocation errors.\n\nFix generated by an LLM and sent by Chris Mason in private.\n\n[ david: simplify description ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルの`handle_mm_fault()`において、`VM_DROPPABLE`マッピングに対する`VM_FAULT_OOM`の抑制が、カーネルモードのユーザーバッファフォルト時に永続的な割り当て失敗（特に`memcg`制限）が発生すると、アンキラーブルな障害ループを引き起こす可能性がありました。これにより、`write()`のようなシステムコールがロックを解放せずにループし続けることがありました。この問題は、`FAULT_FLAG_USER`が設定されている場合にのみ`VM_FAULT_OOM`を抑制するよう修正され、カーネルモードのフォルトが適切に割り当てエラーを通知できるようになりました。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-20T06:17:59.120Z",
     "lastModifiedAt": "2026-11-20T06:17:59.120Z",
     "fetchedAt": "2026-11-21T02:54:03.107Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99652",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99652",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm: fix deadlock of mremap() against UFFDIO_MOVE\n\nWith per-VMA locks, UFFDIO_MOVE can run concurrently with mremap()\non different VMAs in the same mm. Those VMAs can share page tables, so\nboth operations can acquire the same pair of page-table locks.\n\nUFFDIO_MOVE orders the locks by address, while mremap() takes the source\nlock first. These conflicting orders can deadlock; mremap() holding\nmmap_lock for writing no longer helps.\n\nMove double_pt_lock() and double_pt_unlock() to mm/internal.h and use\nthem for all page-table moves in mremap(). Preserve the source entry\nchecks after acquiring both locks. Remove the comments claiming that\nexclusive mmap_lock makes lock ordering irrelevant.\n\nIn move_ptes(), make sure to just recheck source and destination PMD\nafter taking the locks and drop the overly-long comment.\n\nFix generated by an LLM and sent by Chris Mason in private.\n\n[ david: use new helpers consistently; simplify description and comments;\n         move_ptes() fixup ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのmremap()関数において、UFFDIO_MOVEとの同時実行時にデッドロックが発生する脆弱性が修正されました。このデッドロックは、両操作が同じページテーブルロックを異なる順序で取得しようとすることで引き起こされていました。修正により、ダブルページテーブルロックのヘルパー関数が導入され、ロック取得順序の競合が解消されました。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-20T06:17:58.997Z",
     "lastModifiedAt": "2026-11-23T08:18:06.213Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99649",
@@ -244,7 +127,7 @@
     "publishedAt": "2026-11-20T06:17:58.583Z",
     "lastModifiedAt": "2026-11-20T06:17:58.583Z",
     "fetchedAt": "2026-11-21T02:54:03.107Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-99648",
@@ -624,6 +507,97 @@
     "llmStatus": "pending"
   },
   {
+    "id": "CVE-2026-138033",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138033",
+    "descriptionEn": "mcp-video-analyzer 0.2.0 before 0.10.1 contains a server-side request forgery vulnerability that allows attackers to reach internal addresses by supplying any http(s) URL ending in a video extension. Attackers can use prompt injection to make tools like get_frames fetch loopback, private, or cloud metadata addresses directly or via redirects, writing responses to disk or returning rendered screenshots.",
+    "summaryJa": "mcp-video-analyzer 0.2.0から0.10.1未満のバージョンには、サーバサイドリクエストフォージェリ (SSRF) の脆弱性が存在します。攻撃者は、ビデオ拡張子で終わる任意のHTTP(S) URLを供給することで、内部アドレスに到達可能です。この脆弱性を悪用し、プロンプトインジェクションを用いて、`get_frames`のようなツールにループバック、プライベート、またはクラウドのメタデータアドレスをフェッチさせ、その応答をディスクに書き込むか、レンダリングされたスクリーンショットとして返すことができます。",
+    "category": "prompt-injection",
+    "cvssScore": 6.1,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-11-27T20:18:19.153Z",
+    "lastModifiedAt": "2026-11-27T20:18:19.153Z",
+    "fetchedAt": "2026-11-29T02:43:14.259Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-138028",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138028",
+    "descriptionEn": "Bagel (bagel-mcp) before 2.5.5 contains an argument injection vulnerability in RsyncFilesToLocalDirectory that allows attackers to inject rsync options because only --quiet and --log-format values are rejected. Attackers who influence the LLM through prompt-injected content can trigger run_pipeline with -e/--rsh or --rsync-path options to execute commands as the Bagel server process.",
+    "summaryJa": "Bagel (bagel-mcp)のバージョン2.5.5より前に、RsyncFilesToLocalDirectory関数における引数インジェクションの脆弱性が存在します。攻撃者はプロンプトインジェクションによりLLMに影響を与え、-e/--rshや--rsync-pathといったrsyncオプションを注入することで、Bagelサーバープロセスとして任意のコマンドを実行できる可能性があります。",
+    "category": "prompt-injection",
+    "cvssScore": 7.5,
+    "severity": "HIGH",
+    "publishedAt": "2026-11-27T20:18:18.337Z",
+    "lastModifiedAt": "2026-11-27T20:18:18.337Z",
+    "fetchedAt": "2026-11-29T02:43:14.259Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-138027",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-138027",
+    "descriptionEn": "Bagel (bagel-mcp) before 2.5.5 exposes unsandboxed DuckDB SQL execution through the read-only annotated query_messages MCP tool, allowing file access and network requests. Attackers who prompt-inject the driving LLM via recorded logs or topics can invoke read_csv_auto, COPY TO, or httpfs to read and write files and perform server-side request forgery.",
+    "summaryJa": "Bagel (bagel-mcp)のバージョン2.5.5より前において、サンドボックス化されていないDuckDB SQL実行が、読み取り専用のquery_messages MCPツールを介して公開されています。攻撃者は、記録されたログやトピックを通じて駆動するLLMにプロンプトインジェクションを行うことで、read_csv_auto、COPY TO、またはhttpfsを呼び出し、ファイルへのアクセスやネットワークリクエストを実行できます。これにより、ファイルの読み書きやサーバサイドリクエストフォージェリ（SSRF）が可能になります。",
+    "category": "prompt-injection",
+    "cvssScore": 7.5,
+    "severity": "HIGH",
+    "publishedAt": "2026-11-27T20:18:18.177Z",
+    "lastModifiedAt": "2026-11-27T20:18:18.177Z",
+    "fetchedAt": "2026-11-29T02:43:14.259Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-137684",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137684",
+    "descriptionEn": "A security flaw has been discovered in eosphoros-ai DB-GPT up to 0.8.3. This affects the function editor_sql_run of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor SQL Run API. Performing a manipulation of the argument db_name results in authorization bypass. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks. The pull request to fix this issue awaits acceptance.",
+    "summaryJa": "eosphoros-ai DB-GPTのバージョン0.8.3以前に認証バイパスの脆弱性が発見されました。この脆弱性は、Editor SQL Run APIの`editor_sql_run`関数において、`db_name`引数を操作することで引き起こされます。リモートの攻撃者によって悪用される可能性があり、公開されたエクスプロイトも存在します。",
+    "category": "ai-library",
+    "cvssScore": 7.3,
+    "severity": "HIGH",
+    "publishedAt": "2026-11-27T17:17:56.900Z",
+    "lastModifiedAt": "2026-11-27T17:17:57.057Z",
+    "fetchedAt": "2026-11-29T02:43:14.259Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-137683",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137683",
+    "descriptionEn": "A vulnerability was identified in eosphoros-ai DB-GPT up to 0.8.3. The impacted element is the function get_editor_tables of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor API. Such manipulation of the argument db_name leads to improper access controls. The attack may be performed from remote. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-11-27T05:19:02.557Z",
+    "lastModifiedAt": "2026-11-27T17:17:56.747Z",
+    "fetchedAt": "2026-11-29T02:43:14.259Z",
+    "llmStatus": "failed"
+  },
+  {
+    "id": "CVE-2026-137682",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137682",
+    "descriptionEn": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.2. The affected element is the function editor_sql_run of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py. This manipulation of the argument db_name causes improper access controls. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The pull request to fix this issue awaits acceptance.",
+    "summaryJa": "eosphoros-ai DB-GPTのバージョン0.8.2までの製品において、`packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py`ファイルの`editor_sql_run`関数に脆弱性が存在します。`db_name`引数の不適切な操作により、アクセス制御の不備が生じ、リモートからの攻撃が可能です。本脆弱性はすでに公開されており、修正パッチはまだ適用されていません。",
+    "category": "other",
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-11-27T05:19:02.347Z",
+    "lastModifiedAt": "2026-11-27T05:19:02.503Z",
+    "fetchedAt": "2026-11-28T03:37:21.929Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-137681",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137681",
+    "descriptionEn": "A vulnerability was found in eosphoros-ai DB-GPT up to 0.8.2. Impacted is the function _react_agent_stream_impl of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/agentic_data_api.py of the component Agentic Data API React Agent. The manipulation of the argument database_name results in authorization bypass. The attack can be executed remotely. The exploit has been made public and could be used. Upgrading to version 0.8.3 is recommended to address this issue. The patch is identified as 61a0460e363552e2e9722905605c86622a216d40. The affected component should be upgraded.",
+    "summaryJa": "eosphoros-ai DB-GPTのバージョン0.8.2以前において、Agentic Data API React Agentコンポーネントの_react_agent_stream_impl関数に脆弱性が確認されました。database_name引数の操作により認証バイパスが可能となり、リモートからの攻撃に利用される可能性があります。この問題に対処するため、バージョン0.8.3へのアップグレードが推奨されます。",
+    "category": "ai-library",
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-11-27T05:19:02.137Z",
+    "lastModifiedAt": "2026-11-27T05:19:02.290Z",
+    "fetchedAt": "2026-11-28T03:37:21.929Z",
+    "llmStatus": "ok"
+  },
+  {
     "id": "CVE-2026-137469",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-137469",
     "descriptionEn": "SiYuan 3.7.0 before 3.8.11 contains a DOM-based cross-site scripting vulnerability in the AI agent chat panel, which renders final and saved assistant replies into innerHTML without HTML sanitisation. Attackers influencing model replies via indirect prompt injection or a configured model endpoint can inject event-handler markup, executing OS commands through Node.js integration in desktop local-kernel mode.",
@@ -910,19 +884,6 @@
     "llmStatus": "ok"
   },
   {
-    "id": "CVE-2026-136453",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-136453",
-    "descriptionEn": "browser-use before 1.0.0 contains an allowlist bypass vulnerability in the SecurityWatchdog's _is_url_match function that allows attackers to bypass domain restrictions by exploiting a raw-string startswith() comparison instead of parsed hostname validation. Attackers can craft URLs using userinfo injection or domain prefix confusion (e.g. example.com@attacker.com or example.com.attacker.com) to redirect an LLM-controlled navigation to an arbitrary host, exfiltrating sensitive data such as secrets embedded in the URL to an attacker-controlled endpoint.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": 6.5,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-11-24T20:18:53.670Z",
-    "lastModifiedAt": "2026-11-28T16:16:45.640Z",
-    "fetchedAt": "2026-11-29T02:43:14.259Z",
-    "llmStatus": "pending"
-  },
-  {
     "id": "CVE-2026-136452",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-136452",
     "descriptionEn": "browser-use before 1.0.0 contains a URL parser differential vulnerability in SecurityWatchdog that allows attackers to bypass allowed_domains, prohibited_domains, and block_ip_addresses checks by crafting a URL with a backslash before the allowed host, exploiting the mismatch between urllib.parse hostname extraction and Chromium's WHATWG-style URL parsing. Attackers can influence an LLM-controlled navigate action, such as through prompt injection, to send requests to loopback or private addresses or arbitrary external hosts before the browser redirects to about:blank, enabling SSRF and persistent state changes on the target server.",
@@ -1023,7 +984,7 @@
     "severity": "HIGH",
     "publishedAt": "2026-11-24T02:17:46.780Z",
     "lastModifiedAt": "2026-11-28T04:17:01.523Z",
-    "fetchedAt": "2026-11-29T02:43:14.259Z",
+    "fetchedAt": "2026-11-30T03:00:52.035Z",
     "llmStatus": "ok"
   },
   {
@@ -1062,6 +1023,19 @@
     "severity": "MEDIUM",
     "publishedAt": "2026-11-23T23:17:04.540Z",
     "lastModifiedAt": "2026-11-24T17:18:16.087Z",
+    "fetchedAt": "2026-11-25T04:39:30.827Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-132257",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-132257",
+    "descriptionEn": "AutoGPT is a workflow automation platform for creating, deploying, and managing continuous artificial intelligence agents. From versions 0.6.23 and above, before 0.8.0, AutoGPT Platform ships a hardcoded default Fernet encryption key in backend/.env.default, which encrypts every user's OAuth tokens, API keys, and integration credentials in the User.integrations column. Anyone with read access to the database of a deployment using the default key can decrypt the stored credentials. This issue is fixed in version 0.8.0.",
+    "summaryJa": "AutoGPT Platformのバージョン0.6.23から0.8.0未満において、バックエンドのデフォルト設定ファイル（.env.default）にハードコードされたFernet暗号化キーが含まれていました。この脆弱性により、データベースへの読み取りアクセス権を持つ攻撃者は、ユーザーのOAuthトークン、APIキー、および統合クレデンシャルを復号化することが可能でした。この問題はバージョン0.8.0で修正されています。",
+    "category": "ai-library",
+    "cvssScore": 8.2,
+    "severity": "HIGH",
+    "publishedAt": "2026-11-23T23:17:04.380Z",
+    "lastModifiedAt": "2026-11-24T17:18:15.677Z",
     "fetchedAt": "2026-11-25T04:39:30.827Z",
     "llmStatus": "ok"
   },
@@ -1274,6 +1248,19 @@
     "llmStatus": "ok"
   },
   {
+    "id": "CVE-2026-131645",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-131645",
+    "descriptionEn": "The Kognetiks Chatbot plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.5.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The TeX payload survives WordPress core comment kses intact because it contains no HTML tags, and MathJax is active on fresh installs by default due to the 'chatbot_chatgpt_enable_mathjax' option defaulting to 'Yes' with no page or shortcode presence guard on enqueue.",
+    "summaryJa": "WordPress向けKognetiks Chatbotプラグインのバージョン2.5.9以前に、保存型DOM-Based Cross-Site Scripting (XSS) の脆弱性が存在します。入力値のサニタイズと出力値のエスケープが不十分なため、非認証の攻撃者が'comment'パラメータを介して任意のウェブスクリプトを注入し、ユーザーが該当ページにアクセスした際に実行される可能性があります。この脆弱性は、TeXペイロードがWordPressのコメントフィルタリングを回避し、MathJaxがデフォルトで有効な環境で悪用されうる点が特筆されています。",
+    "category": "other",
+    "cvssScore": 7.2,
+    "severity": "HIGH",
+    "publishedAt": "2026-11-20T08:18:30.227Z",
+    "lastModifiedAt": "2026-11-20T17:18:12.333Z",
+    "fetchedAt": "2026-11-22T01:44:27.168Z",
+    "llmStatus": "ok"
+  },
+  {
     "id": "CVE-2026-99758",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99758",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nsctp: account for chunk padding in sctp_init_cause()\n\nsctp_init_cause() accepts a chunk when skb_tailroom() can hold the\ncause header and the payload. sctp_addto_chunk() then writes 0-3\nbytes of padding before that header so the chunk stays 4-byte\naligned. The check does not include the padding, and the following\nskb_put() calls skb_over_panic() from softirq.\n\nCount the padding sctp_addto_chunk() is about to write. The cause\nlength on the wire stays the header plus the payload.\n\nFound by LLM inspection, triggered and tested the fix.",
@@ -1283,6 +1270,19 @@
     "severity": "HIGH",
     "publishedAt": "2026-11-20T06:18:14.100Z",
     "lastModifiedAt": "2026-11-23T08:18:16.203Z",
+    "fetchedAt": "2026-11-24T05:40:11.132Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-99742",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99742",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mempolicy: charge shared policy nodes\n\nAny local user can bypass memory.max with mbind() on a tmpfs file, and\nallocate unbounded kernel memory.\n\nmbind() sets a NUMA memory policy for a range of a mapping. If the\nmapping is of a shmem and friends, the kernel also stores the policy on\nthe inode, in a tree with one entry per range of the file.\n\nEach mbind() on a single page of a mapping can add one shared policy node\n(struct sp_node) and one struct mempolicy to that tree. They outlive the\nmapping and stay around until the inode is destroyed. The tree is not\nbounded by the file size, so the file can be empty.\n\nMemory that user space can allocate must be charged to a memory cgroup. A\nslab cache does that for all of its objects if it is created with\nSLAB_ACCOUNT. numa_policy_init() creates the slab caches for both\nstructs without SLAB_ACCOUNT, so they are not charged to any cgroup.\n\nReproduced with mbind() on single pages of an empty tmpfs file, from a\ncgroup with memory.max=8M: the global OOM killer killed tasks owned by\nroot, and the machine panicked.\n\nFix this by creating both caches with SLAB_ACCOUNT. This change implies\nthat mbind() can now fail when running into memcg limits. Further,\nthe policy_cache also serves task and VMA policies, so they are\nsimilarly accounted now.\n\nNote that per-file limits are not really helpful, as the user could\nsimply use many files; having limits per user is tricky as well.\n\nFix generated by an LLM and submitted by Chris Mason in private.\n\n[ david: smaller description tweaks ]",
+    "summaryJa": "Linuxカーネルのmm/mempolicyコンポーネントにおいて、ローカルユーザーがtmpfsファイルに対してmbind()システムコールを使用することで、memory.maxの制限を回避し、無制限のカーネルメモリを割り当てられる脆弱性が存在します。これは、共有メモリポリシーノードがSLAB_ACCOUNTなしで作成されたため、メモリcgroupによって適切に課金されなかったことに起因します。本脆弱性によりシステムがパニックに陥る可能性があり、SLAB_ACCOUNTを有効にすることで修正されました。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-11-20T06:18:11.970Z",
+    "lastModifiedAt": "2026-11-23T08:18:14.510Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
     "llmStatus": "ok"
   },
