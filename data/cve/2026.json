@@ -1,135 +1,5 @@
 [
   {
-    "id": "CVE-2026-97386",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97386",
-    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P socket receive path calls pickle.loads on untrusted peer data before _verify_signature checks the message signature. An attacker able to reach the socket can supply crafted pickle data that executes arbitrary code before signature verification occurs. Message-signature authentication therefore cannot protect the deserialization step. Network reachability remains a prerequisite; SSL-based authentication and rate limiting are separate deployment controls, not a correction of the unsafe ordering. This issue is fixed in version 0.8.2.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-11T22:18:25.660Z",
-    "lastModifiedAt": "2026-12-11T22:18:25.660Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
-    "llmStatus": "failed"
-  },
-  {
-    "id": "CVE-2026-97385",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97385",
-    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P IP access check treats an empty allowed_ips set, the default configuration, as allowing every source IP. The conditional membership check is skipped when the set is empty, allowing external peers through the intended IP restriction. In conjunction with the separately reported unsafe-deserialization vulnerability, this behavior makes that vulnerable socket path reachable from any IP. SSL-based authentication and rate limiting are separate controls and do not correct the empty-allowlist policy. This issue is fixed in version 0.8.2.",
-    "summaryJa": "AbstractIntegratedModuleのP2P通信において、許可IPリストが空の場合にデフォルトですべての送信元IPを許可してしまう脆弱性が存在します。条件付きメンバーシップチェックがスキップされるため、意図しない外部ピアからのアクセスが可能になります。この問題はバージョン0.8.2で修正されています。",
-    "category": "ai-library",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-11T22:18:25.530Z",
-    "lastModifiedAt": "2026-12-12T00:17:55.017Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-97384",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97384",
-    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P socket listener binds to 0.0.0.0 without IP restrictions at the bind level, exposing the listener on every network interface rather than restricting network reachability. This exposure is distinct from the separate empty-allowlist and unsafe-deserialization vulnerabilities. SSL-based authentication and rate limiting are separate controls and do not change the listener's bind address. This issue is fixed in version 0.8.2.",
-    "summaryJa": "AbstractIntegratedModuleのP2Pソケットリスナーが全てのネットワークインターフェース（0.0.0.0）にバインドされており、IP制限が適用されていません。これにより、SSL認証やレートリミットとは無関係に、意図せず外部ネットワークからリスナーへアクセス可能となります。この問題はバージョン0.8.2で修正されています。",
-    "category": "ai-library",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-11T22:18:25.397Z",
-    "lastModifiedAt": "2026-12-11T22:18:25.397Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-97383",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97383",
-    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P authentication path writes a valid authentication token in plaintext to both stdout and the log file when the affected production authentication scenarios occur. An attacker with access to either output can extract valid tokens. The exposure occurs during agent authentication, not merely in a separate debug example. SSL-based authentication and rate limiting do not redact credentials already recorded in these outputs. This issue is fixed in version 0.8.2.",
-    "summaryJa": "AbstractIntegratedModuleの0.1.0から0.8.2までにおいて、P2P認証パスが本番環境の認証時に有効な認証トークンを平文で標準出力およびログファイルに出力する脆弱性が存在します。出力へのアクセス権を持つ攻撃者は、有効なトークンを抽出し不正利用するおそれがあります。この問題はバージョン0.8.2で修正されています。",
-    "category": "ai-library",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-11T22:18:25.263Z",
-    "lastModifiedAt": "2026-12-11T22:18:25.263Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-150261",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-150261",
-    "descriptionEn": "Agenta from 0.119.0 before 0.133.3 contains a server-side request forgery vulnerability in the LLM gateway Vertex AI authentication that validates service-account token_uri URLs only once. Authenticated workspace users can set token_uri to an allowed host that redirects or rebinds DNS to internal addresses, making the API server reach internal or cloud metadata services.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": 5,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-11T17:20:51.437Z",
-    "lastModifiedAt": "2026-12-11T19:18:18.933Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
-    "llmStatus": "failed"
-  },
-  {
-    "id": "CVE-2026-146995",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146995",
-    "descriptionEn": "Missing authorization in ChatController.CreateChat and SearchController in CervantesSec Cervantes  version v1.3-beta could allow an authenticated non-member user to read other projects' client PII, finding PoCs and vault entry names, and leak them to the configured LLM provider, via a Project-type AI chat with an arbitrary ProjectId or the search function.",
-    "summaryJa": "CervantesのChatControllerおよびSearchControllerにおける認可不備により、認証済みの非メンバーユーザーが他のプロジェクトのクライアントPIIやPoC、ボルトエントリ名を閲覧可能である。この脆弱性により、任意のプロジェクトIDを指定したAIチャットや検索機能を通じて、機密情報が設定済みのLLMプロバイダに漏洩するおそれがある。",
-    "category": "ai-service",
-    "cvssScore": 4.3,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-08T10:17:04.543Z",
-    "lastModifiedAt": "2026-12-11T17:20:40.433Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-142197",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142197",
-    "descriptionEn": "llama-index-tools-requests through 0.8.0 contains a URL parser differential vulnerability in RequestsToolSpec that allows attackers to redirect per-domain secret headers by embedding a backslash in URLs. Attackers can use prompt injection or user-supplied URLs so urlparse() matches a trusted hostname while requests connects to an attacker host, leaking Authorization or API key headers.",
-    "summaryJa": "llama-index-tools-requestsのRequestsToolSpecには、URLパーサーの差異を突く脆弱性が存在します。URL内にバックスラッシュを含めることでurlparseとrequestsの挙動に乖離が生じ、信頼されたホスト名に見せかけて攻撃者のホストへ接続させ、認証ヘッダーやAPIキーを漏洩させる恐れがあります。",
-    "category": "ai-library",
-    "cvssScore": 5.3,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-02T17:17:41.110Z",
-    "lastModifiedAt": "2026-12-04T16:38:28.523Z",
-    "fetchedAt": "2026-12-05T03:12:07.428Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-139799",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139799",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/shmem: hold off eviction in shmem_writeout()\n\nOnce shmem_writeout() has moved the folio from the page cache to the\nswap cache, the folio lock no longer keeps the inode alive: truncation\nand eviction find a swap entry, free it and do not wait for anybody.\nThat did not matter as long as swap_writeout() was the last thing the\nfunction did.  But since it puts the folio back when swap_writeout()\nreturns AOP_WRITEPAGE_ACTIVATE, it uses the mapping and the inode\nafterwards:\n\n  reclaim                               last close of an unlinked file\n  shmem_writeout()\n    shmem_delete_from_page_cache()\n    swap_writeout()\n      zswap_store() fails               shmem_evict_inode()\n      writeback is disabled               shmem_truncate_range()\n      return AOP_WRITEPAGE_ACTIVATE         shmem_free_swap()\n                                        destroy_inode()\n                                        ... RCU grace period, freed\n    shmem_add_to_page_cache(mapping)\n      xas_lock_irq()            <- use after free\n\nswap_writeout() behaves that way if zswap is enabled, cannot take the\nfolio and the memcg or one of its ancestors has memory.zswap.writeback\nset to 0.\n\nshmem_unuse() already added infrastructure to deal with that.\nReuse info->stop_eviction to protect the inode during writeout. Increment\nit before removing the folio from the page cache, and decrement it after\nswap_writeout() and any attempted reinsertion and inode accounting.\nIn shmem_evict_inode(), wait for the counter to reach zero even if\nswapoff has already removed the inode from the swap list. Add some helpers\nto make the code easier to digest.\n\nThere is a known remaining issue with two swapoffs racing, and the empty\nlist check not being able to detect that race. That will be addressed\nseparately later.\n\nFix generated by an LLM and sent by Josef Bacik in private.\n\n[ david: code cleanups; improve description ]",
-    "summaryJa": "Linuxカーネルのmm/shmemにおけるメモリ管理の脆弱性です。shmem_writeout()関数内でfolioをスワップキャッシュへ移動した後、inodeの解放タイミングが適切に制御されないため、解放済みの領域にアクセスするUse-After-Freeが発生するおそれがあります。対策として、書き込み処理中にinodeの削除（eviction）を遅延させる機構が追加されています。",
-    "category": "other",
-    "cvssScore": 7,
-    "severity": "HIGH",
-    "publishedAt": "2026-11-30T14:20:14.250Z",
-    "lastModifiedAt": "2026-12-01T06:17:49.973Z",
-    "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-139437",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139437",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: take i_rwsem for the direct I/O write fallback\n\nCommit c0e473a0d226 (\"block: fix race between set_blocksize and read\npaths\") closed a race between set_blocksize() and block device I/O: with\nlarge sector size support, set_blocksize() can change i_blkbits and the\nmapping's minimum folio order while a concurrent reader still holds a\nfolio of the old, smaller order, leading to crashes. In particular, it\nmade blkdev_write_iter() wrap buffered writes in inode_lock_shared().\n\nHowever, the direct I/O fallback path was missed in that conversion.\nblkdev_write_iter() passes blkdev_buffered_write() as an argument to\ndirect_write_fallback() with no lock held. A direct write that completes\nonly partially then finishes as a buffered write with no protection.\n\nThis can cause a BUG by racing partial direct writes against\nioctl(BLKBSZSET). Writer threads issue O_DIRECT pwritev() with a\ntwo-segment iovec whose second segment is an unreadable PROT_NONE\nmapping. The direct path then writes the first segment, fails to pin the\nsecond, and returns short, entering the fallback. A second thread keeps\ntoggling the second segment's protection so that some fallbacks get past\nfault_in_iov_iter_readable() and reach the page cache, a third thread\npopulates the page cache with folios of the current block size via\npread() and readahead(), and a fourth thread toggles the block size\nbetween 512 bytes and 64K with BLKBSZSET. The minimum folio order only\nmoves with block sizes above PAGE_SIZE, i.e. with\nCONFIG_TRANSPARENT_HUGEPAGE raising BLK_MAX_BLOCK_SIZE to 64K.\n\nOn a CONFIG_DEBUG_VM kernel this yields the following BUG:\n\n  page dumped because: VM_BUG_ON_FOLIO(folio_order(folio) < mapping_min_folio_order(mapping))\n  kernel BUG at mm/filemap.c:858!\n  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI\n  RIP: 0010:__filemap_add_folio+0x860/0x8d0\n  Call Trace:\n   filemap_add_folio+0xc9/0x1f0\n   __filemap_get_folio_mpol+0x240/0x660\n   iomap_write_begin+0xa87/0xd70\n   iomap_file_buffered_write+0x304/0x6a0\n   blkdev_write_iter+0x255/0x510\n   do_iter_readv_writev+0x23d/0x3c0\n   vfs_writev+0x211/0x7d0\n   do_pwritev+0x121/0x190\n   do_syscall_64+0x121/0x630\n   entry_SYSCALL_64_after_hwframe+0x77/0x7f\n\nThe same workload also trips WARN_ON_ONCE(pos >= folio_pos(folio) +\nfsize) in iomap_trim_folio_range().\n\nFix this by calling blkdev_buffered_write() in the fallback path under\ninode_lock_shared(), matching the plain buffered-write branch. With the\nfix the same workload runs clean.\n\nA short IOCB_NOWAIT direct write reaches the same fallback. Taking\ni_rwsem there can now block behind set_blocksize(), and the fallback\nalready blocks on writeback of the data it copied in\ndirect_write_fallback(). blkdev_write_iter() already rejects a purely\nbuffered IOCB_NOWAIT write with -EOPNOTSUPP, so do not enter the\nfallback for IOCB_NOWAIT at all: return the bytes the direct path\nalready wrote, or -EAGAIN if none, and let the caller retry.\n\nThe reproducer used was written by an LLM, and is available at [1].\n\n[1] https://gist.github.com/tzussman/69d06bc57d42a42989eb038b1b5aeb74",
-    "summaryJa": "LinuxカーネルのブロックデバイスにおけるダイレクトI/Oの書き込みフォールバック処理において、inode_lock_shared()の取得が漏れていた問題が修正されました。これにより、set_blocksize()と部分的なダイレクトI/O書き込みの競合に起因するカーネルパニック（BUG）やメモリ管理の不整合を防ぎます。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-11-30T14:19:13.963Z",
-    "lastModifiedAt": "2026-11-30T14:19:13.963Z",
-    "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-139248",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139248",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nocteontx2: Fix use-after-free of qos node in delete path\n\nhash_del_rcu() only unlinks the node; a reader that already holds the\nbucket iterator still uses the node.  The immediate kfree() has no\ngrace period, so a concurrent transmit on a socket whose skb priority\ncarries the deleted classid reads node->classid / node->qid from freed\nmemory (use-after-free in the softirq transmit path).\n\nFix this by calling synchronize_net() before the node is freed, as\nmlx5e does.\n\nFound during a static-analysis-assisted audit: candidate sites were\nsurfaced by a Coccinelle rule, and the reader/writer paths were\nconfirmed by LLM-assisted (GLM-5.3) code inspection.  The issue was\nnot observed at runtime; it is identified by code inspection only.",
-    "summaryJa": "Linuxカーネルのocteontx2ドライバにおいて、QoSノードの削除パスにおける解放済みメモリの参照（解放後使用）の脆弱性が存在します。ハッシュからノードを削除した後の即座なメモリ解放により、並行して実行される送信パスで解放済みメモリへのアクセスが発生するおそれがあります。対策として、メモリ解放前にsynchronize_net()を呼び出して適切なgrace periodを設けるように修正されています。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-11-30T14:18:47.207Z",
-    "lastModifiedAt": "2026-11-30T14:18:47.207Z",
-    "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "ok"
-  },
-  {
     "id": "CVE-2026-139218",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139218",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\ntipc: fix use-after-free of broadcast reception link at node release\n\nWhen the last reference to a tipc_node is dropped, the node itself is\ndeferred to the RCU callback tipc_node_free(), but the nested broadcast\nreception link, n->bc_entry.link, is kfree()d synchronously in\ntipc_node_kref_release(), before call_rcu(), and the pointer is never\ncleared.  Readers that obtained the node from node_list and then\ndereference bc_entry.link deep into the link (tipc_link_name() in\ntipc_nl_node_reset_link_stats(), bcl->name/stats in\ntipc_nl_add_bc_link() on the link dump path) therefore touch freed\nmemory although the enclosing node stays alive for a full grace period.\nThe sibling per-bearer links get \"kfree + NULL\" under the node write\nlock in tipc_node_clear_links(); the broadcast entry was missed.\n\nThe race is reachable through the node cleanup timer: once a peer has\nbeen unreachable for NODE_CLEANUP_AFTER (300 s), tipc_node_timeout() ->\ntipc_node_cleanup() unlinks the node under the write lock, and the\nfinal tipc_node_put() at the caller runs outside node_list_lock, so the\nkfree executes in timer softirq context, concurrently with genl dump/\nreset walkers that hold only rcu_read_lock().  (A netlink \"peer remove\"\ncannot race those walkers itself: tipc_genl_family has no parallel_ops,\nso all doit/dumpit calls serialize on the global genl lock.)\n\nReproduced in a QEMU/KVM guest running v7.3.0 with KASAN and\nPREEMPT(full): 10 TIPC peer namespaces on veth bearers, bearer removal\nstaggered so the 300 s node cleanup timers expire while other tasks\nloop link dumps with the broadcast filter and reset-link-stats lookups.\nKASAN hit within two cleanup cycles:\n\n  BUG: KASAN: slab-use-after-free in strlen+0x85/0xa0\n  Read of size 1 at addr ffff88800b54a004 by task poc_eth/371\n   strlen+0x85/0xa0\n   tipc_nl_add_bc_link+0x2f9/0xd40\n   __tipc_nl_add_node_links+0x10c/0x140\n   tipc_nl_node_dump_link+0x8d5/0xd50\n  Freed by task 0:\n   kfree+0x121/0x380\n   tipc_node_timeout+0xa33/0xcf0\n   run_timer_softirq+0x144/0x250\n   sysvec_apic_timer_interrupt\n\nwith the freed object being the kmalloc-1k tipc_link allocated by\ntipc_link_bc_create() during peer discovery.  The same defect fires in\nstrcmp() called from tipc_nl_node_reset_link_stats().\n\nMove the kfree of n->bc_entry.link into the tipc_node_free() RCU\ncallback so the broadcast link lives exactly as long as the enclosing\nnode.  All readers are covered: the netlink walkers are inside\nrcu_read_lock(), and the packet reception path reaches the node via\ntipc_node_find(), whose kref defers kref_release itself.\n\nFound during a static-analysis-assisted audit: candidate sites were\nsurfaced by a Coccinelle rule, and the reader/writer paths were\nconfirmed by LLM-assisted (GLM-5.3) code inspection.",
@@ -140,20 +10,20 @@
     "publishedAt": "2026-11-30T14:18:42.020Z",
     "lastModifiedAt": "2026-12-01T06:17:39.350Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-139199",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139199",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nceph: fix error handling when the OSD client is stopping in ceph_submit_write()\n\nWhen ceph_inc_osd_stopping_blocker() fails, ceph_submit_write()\nredirties and unlocks the folios remaining in ceph_wbc->fbatch.\nHowever, none of those folios are locked at this point: locked folios\nwere moved to ceph_wbc->pages[] and removed from the fbatch by\nceph_process_folio_batch(). Unlocking them triggers\nVM_BUG_ON_FOLIO(!folio_test_locked(folio)) in folio_unlock(), or\nunlocks a folio locked by another task.\n\nThis error path also returns -EIO without fully cleaning up the folios in\nceph_wbc->pages[]: their references are never dropped, fscrypt bounce\npages are never freed, the writeback congestion count is never\ndecremented, and the pages array is leaked. ceph_wbc->locked_pages is\nalso left non-zero, so ceph_writepages_start() loops back around and\nhits BUG_ON(ceph_wbc.locked_pages).\n\nLeave the fbatch folios alone, as ceph_writepages_start() drops their\nreferences when releasing the batch, and unwind ceph_wbc->pages[] the\nsame way writepages_finish() would have. Abort writeback in\nceph_writepages_start() instead of continuing, matching the handling\nof ceph_inc_osd_stopping_blocker() failure on entry, as the OSD\nclient is being torn down and further writeback cannot make progress.\n\nAn LLM was used to verify that the cleanup was comprehensive, and\nsuggested aborting the writeback instead of continuing.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのCephファイルシステムにおいて、OSDクライアント停止時のceph_submit_write()におけるエラーハンドリングに不具合が存在します。この脆弱性により、ロックされていないfolioの誤ったロック解除やリソースリークが発生し、カーネルパニックを引き起こす可能性があります。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-30T14:18:39.500Z",
     "lastModifiedAt": "2026-11-30T14:18:39.500Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-139185",
@@ -166,7 +36,7 @@
     "publishedAt": "2026-11-30T14:18:37.777Z",
     "lastModifiedAt": "2026-11-30T14:18:37.777Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-139103",
@@ -179,20 +49,20 @@
     "publishedAt": "2026-11-30T14:18:18.780Z",
     "lastModifiedAt": "2026-12-06T01:17:11.677Z",
     "fetchedAt": "2026-12-06T02:51:24.604Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-139102",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139102",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\neth: bnxt: free XDP frags when xdp_do_redirect() fails\n\nWhen xdp_do_redirect() fails bnxt_rx_xdp() recycles the head page but\nnot the frags of a multi-buffer frame. Their agg ring slots have\nalready been refilled, so the pages leak, and the page pool can't be\ndestroyed until they are returned, which will never happen. Redirect\nto an AF_XDP socket in copy mode fails this way with -ENOMEM whenever\nthe socket's fill ring runs out of buffers.\nA socket bound without XDP_USE_SG also fails with -ENOSPC for every\nframe that doesn't fit in a single chunk.\n\nAll the other drop paths in this function free the frags.\n\nPointed out in LLM review of the first patch of the series.\nTested on a BCM57504 at MTU 9000 by redirecting 60k 8000B ICMPv6\necho requests (a head and two agg buffers each) to lo, which can't\ntransmit XDP frames. The page pools' inflight count stayed flat\nrather than growing by two pages per frame.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのBroadcom NetXtreme-C/E（bnxt）ドライバにおいて、xdp_do_redirect()失敗時にマルチバッファフレームのフラグメントが解放されずページリークが発生する脆弱性です。AF_XDPソケットのバッファ枯渇やサイズ不一致によるリダイレクト失敗時に発生し、ページプールが破棄できなくなる問題を引き起こします。パケット処理パスにおける適切なメモリ解放処理を追加することで修正されています。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-30T14:18:18.647Z",
     "lastModifiedAt": "2026-11-30T14:18:18.647Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-139101",
@@ -205,59 +75,59 @@
     "publishedAt": "2026-11-30T14:18:18.510Z",
     "lastModifiedAt": "2026-11-30T14:18:18.510Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-139099",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139099",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bgmac: fix TX DMA unmapping and slot cleanup\n\nWhen mapping a fragment fails, bgmac_dma_tx_add() unwinds with the\nwrong slots. It passes the failed fragment's slot->dma_addr, which\nholds the mapping error, to dma_unmap_single() for the head. The\nfragment loop indexes from ring->end instead of ring->end + 1, so it\nunmaps the head a second time as a page and leaves the last mapped\nfragment mapped. None of the affected slots get their dma_addr cleared\neither, which includes the head slot when mapping the head fails.\n\nbgmac_dma_tx_ring_free() unmaps every slot with a non-zero dma_addr,\nso tearing down the ring unmaps these addresses again. It also frees\nthe skbs of pending TX slots but leaves slot->skb and slot->dma_addr\nset. The slots survive a down/up cycle, and bgmac_dma_tx_add() only\nsets slot->skb on the last slot of a packet. If a slot with a stale\npointer is later used for the head or a fragment of a scatter/gather\npacket, bgmac_dma_tx_free() frees the old skb a second time when that\nslot completes.\n\nbgmac_dma_tx_ring_free() also picks dma_unmap_single() or\ndma_unmap_page() by looking at slot->skb, which is set on the last slot\nof a packet, while the head was mapped with dma_map_single() and the\nfragments with skb_frag_dma_map().\n\nIn the error path, unmap the head and each mapped fragment from their\nown slots, and clear dma_addr on every slot the failed packet touched.\nIn bgmac_dma_tx_ring_free(), choose the unmap function by the SOF flag\nof the descriptor like bgmac_dma_tx_free() does, unmap every slot\nbefore freeing any skb, since a packet can wrap around the end of the\nring with its skb on the last slot, and clear both fields.\n\nThis was found through code inspection by an LLM while hitting other\nbugs on an Asus RT-N16. It did not hit these ones specifically.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのbgmacドライバにおいて、TX DMAのアンマッピング処理とスロットクリーンアップに不具合が存在します。フラグメントの割り当て失敗時のエラー処理の誤りや、リング解放時の不適切な処理により、二重解放やメモリ管理の不整合を引き起こす可能性があります。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-30T14:18:18.210Z",
     "lastModifiedAt": "2026-11-30T14:18:18.210Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-100049",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-100049",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDS/IB: validate receive fragment completions\n\nrds_ib_process_recv() accounts every receive fragment as contributing\nmin(i_recv_data_rem, RDS_FRAG_SIZE) bytes, regardless of the completion\nlength. When a completion is shorter than the header-declared amount,\nreceive accounting can advance beyond the payload supplied by the\ncompletion.\n\nOnly an IB_WC_RECV completion has the buffer layout expected by this\nreceive path. Other successful completion opcodes must not be interpreted\nas ordinary receive completions.\n\nReject successful completions with any other opcode before processing\ntheir length. For ordinary receive completions, require enough payload\nto cover the amount accounted to the fragment before linking its page\ninto the incoming message.\n\nThis is compatible with the current transmit paths. MSG_ZEROCOPY is\nrestricted to RDS/TCP, while RDS/IB copied and page-vector messages use\nfull-sized non-final scatterlist entries.\n\nFound during an LLM-assisted source audit and validated under KMSAN with\na malformed short receive completion.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのRDS/IBドライバにおいて、受信完了処理のペイロード長検証不備に起因する脆弱性が存在します。短い受信完了を不正に処理することで、受信カウントの不整合やメモリ処理の誤動作を引き起こすおそれがあります。適切なオペコードの検証とペイロード長の確認を追加することで修正されています。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-30T14:17:22.657Z",
     "lastModifiedAt": "2026-11-30T14:17:22.657Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-136453",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-136453",
     "descriptionEn": "browser-use before 1.0.0 contains an allowlist bypass vulnerability in the SecurityWatchdog's _is_url_match function that allows attackers to bypass domain restrictions by exploiting a raw-string startswith() comparison instead of parsed hostname validation. Attackers can craft URLs using userinfo injection or domain prefix confusion (e.g. example.com@attacker.com or example.com.attacker.com) to redirect an LLM-controlled navigation to an arbitrary host, exfiltrating sensitive data such as secrets embedded in the URL to an attacker-controlled endpoint.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "browser-useの1.0.0未満において、SecurityWatchdogの_is_url_match関数に許可リストバイパスの脆弱性が存在します。パーースされたホスト名検証ではなく生文字列のstartswith()比較を使用しているため、攻撃者はユーザー情報インジェクションやドメインプレフィックス混同を用いてドメイン制限を回避し、LLM制御による任意のホストへの誘導や機密情報の窃取が可能になります。",
+    "category": "ai-library",
     "cvssScore": 6.5,
     "severity": "MEDIUM",
     "publishedAt": "2026-11-24T20:18:53.670Z",
     "lastModifiedAt": "2026-12-04T17:18:42.280Z",
     "fetchedAt": "2026-12-05T03:12:07.428Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99659",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-99659",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mmu_gather: fix flushing ranges with 4 GiB or larger\n\n__tlb_adjust_range() takes the size of the range which has to be flushed\nas an unsigned int. Its callers, tlb_flush_{pte,pmd,pud,p4d}_range(), get\nand pass an unsigned long. Consequently, a range that is 4 GiB or larger\ngets truncated, possibly to 0.\n\nOn arm64 with hugetlb, a 64k kernel can have 16 GiB hugetlb folios\nmapped contiguously at the PMD level and flush them when unmapping, and a\n16k kernel can flush 64 GiB PUDs through tlb_unshare_pmd_ptdesc(). So\nat least these two scenarios are affected.\n\nFix it by flushing the proper range instead of the truncated one by\nproperly using \"unsigned long\" for range_size.\n\nFix generated by an LLM and sent by Josef Bacik in private.\n\n[ david: use two-tab indent, simplify description ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのmm/mmu_gatherにおいて、TLBフラッシュの範囲計算に使用される変数の型が不適切なため、4 GiB以上の範囲が切り捨てられる脆弱性が存在します。arm64のhugetlb環境などで巨大なメモリ領域のフラッシュが正常に行われない問題が発生します。修正として、範囲サイズの型をunsigned longに変更し、適切なフラッシュが行われるように修正されました。",
+    "category": "other",
     "cvssScore": 7,
     "severity": "HIGH",
     "publishedAt": "2026-11-20T06:17:59.937Z",
     "lastModifiedAt": "2026-11-23T08:18:06.980Z",
     "fetchedAt": "2026-11-24T05:40:11.132Z",
-    "llmStatus": "failed"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-99658",
@@ -557,6 +427,84 @@
     "lastModifiedAt": "2026-11-03T23:17:41.810Z",
     "fetchedAt": "2026-11-04T01:45:03.648Z",
     "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-148796",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-148796",
+    "descriptionEn": "Cross-Site Request Forgery (CSRF) vulnerability in miniOrange Secure MCP Server for Claude, ChatGPT, Gemini and other AI Agents miniorange-secure-mcp-server allows Cross Site Request Forgery.This issue affects Secure MCP Server for Claude, ChatGPT, Gemini and other AI Agents: from n/a before 1.5.13.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 8.8,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-13T10:19:01.233Z",
+    "lastModifiedAt": "2026-12-13T10:19:01.377Z",
+    "fetchedAt": "2026-12-14T09:44:49.395Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-97386",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97386",
+    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P socket receive path calls pickle.loads on untrusted peer data before _verify_signature checks the message signature. An attacker able to reach the socket can supply crafted pickle data that executes arbitrary code before signature verification occurs. Message-signature authentication therefore cannot protect the deserialization step. Network reachability remains a prerequisite; SSL-based authentication and rate limiting are separate deployment controls, not a correction of the unsafe ordering. This issue is fixed in version 0.8.2.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-11T22:18:25.660Z",
+    "lastModifiedAt": "2026-12-11T22:18:25.660Z",
+    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "llmStatus": "failed"
+  },
+  {
+    "id": "CVE-2026-97385",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97385",
+    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P IP access check treats an empty allowed_ips set, the default configuration, as allowing every source IP. The conditional membership check is skipped when the set is empty, allowing external peers through the intended IP restriction. In conjunction with the separately reported unsafe-deserialization vulnerability, this behavior makes that vulnerable socket path reachable from any IP. SSL-based authentication and rate limiting are separate controls and do not correct the empty-allowlist policy. This issue is fixed in version 0.8.2.",
+    "summaryJa": "AbstractIntegratedModuleのP2P通信において、許可IPリストが空の場合にデフォルトですべての送信元IPを許可してしまう脆弱性が存在します。条件付きメンバーシップチェックがスキップされるため、意図しない外部ピアからのアクセスが可能になります。この問題はバージョン0.8.2で修正されています。",
+    "category": "ai-library",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-11T22:18:25.530Z",
+    "lastModifiedAt": "2026-12-12T00:17:55.017Z",
+    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-97384",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97384",
+    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P socket listener binds to 0.0.0.0 without IP restrictions at the bind level, exposing the listener on every network interface rather than restricting network reachability. This exposure is distinct from the separate empty-allowlist and unsafe-deserialization vulnerabilities. SSL-based authentication and rate limiting are separate controls and do not change the listener's bind address. This issue is fixed in version 0.8.2.",
+    "summaryJa": "AbstractIntegratedModuleのP2Pソケットリスナーが全てのネットワークインターフェース（0.0.0.0）にバインドされており、IP制限が適用されていません。これにより、SSL認証やレートリミットとは無関係に、意図せず外部ネットワークからリスナーへアクセス可能となります。この問題はバージョン0.8.2で修正されています。",
+    "category": "ai-library",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-11T22:18:25.397Z",
+    "lastModifiedAt": "2026-12-11T22:18:25.397Z",
+    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-97383",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-97383",
+    "descriptionEn": "AbstractIntegratedModule is a framework for building stateful continual-learning machine learning models optimized for edge devices. From 0.1.0 until 0.8.2, the AbstractIntegratedModule P2P authentication path writes a valid authentication token in plaintext to both stdout and the log file when the affected production authentication scenarios occur. An attacker with access to either output can extract valid tokens. The exposure occurs during agent authentication, not merely in a separate debug example. SSL-based authentication and rate limiting do not redact credentials already recorded in these outputs. This issue is fixed in version 0.8.2.",
+    "summaryJa": "AbstractIntegratedModuleの0.1.0から0.8.2までにおいて、P2P認証パスが本番環境の認証時に有効な認証トークンを平文で標準出力およびログファイルに出力する脆弱性が存在します。出力へのアクセス権を持つ攻撃者は、有効なトークンを抽出し不正利用するおそれがあります。この問題はバージョン0.8.2で修正されています。",
+    "category": "ai-library",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-11T22:18:25.263Z",
+    "lastModifiedAt": "2026-12-11T22:18:25.263Z",
+    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-150261",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-150261",
+    "descriptionEn": "Agenta from 0.119.0 before 0.133.3 contains a server-side request forgery vulnerability in the LLM gateway Vertex AI authentication that validates service-account token_uri URLs only once. Authenticated workspace users can set token_uri to an allowed host that redirects or rebinds DNS to internal addresses, making the API server reach internal or cloud metadata services.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 5,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-11T17:20:51.437Z",
+    "lastModifiedAt": "2026-12-11T19:18:18.933Z",
+    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-149964",
@@ -920,6 +868,19 @@
     "publishedAt": "2026-12-08T14:19:06.497Z",
     "lastModifiedAt": "2026-12-09T18:49:02.947Z",
     "fetchedAt": "2026-12-10T10:02:22.338Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146995",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146995",
+    "descriptionEn": "Missing authorization in ChatController.CreateChat and SearchController in CervantesSec Cervantes  version v1.3-beta could allow an authenticated non-member user to read other projects' client PII, finding PoCs and vault entry names, and leak them to the configured LLM provider, via a Project-type AI chat with an arbitrary ProjectId or the search function.",
+    "summaryJa": "CervantesのChatControllerおよびSearchControllerにおける認可不備により、認証済みの非メンバーユーザーが他のプロジェクトのクライアントPIIやPoC、ボルトエントリ名を閲覧可能である。この脆弱性により、任意のプロジェクトIDを指定したAIチャットや検索機能を通じて、機密情報が設定済みのLLMプロバイダに漏洩するおそれがある。",
+    "category": "ai-service",
+    "cvssScore": 4.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-08T10:17:04.543Z",
+    "lastModifiedAt": "2026-12-11T17:20:40.433Z",
+    "fetchedAt": "2026-12-12T11:34:22.593Z",
     "llmStatus": "ok"
   },
   {
@@ -1664,6 +1625,19 @@
     "llmStatus": "ok"
   },
   {
+    "id": "CVE-2026-142197",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142197",
+    "descriptionEn": "llama-index-tools-requests through 0.8.0 contains a URL parser differential vulnerability in RequestsToolSpec that allows attackers to redirect per-domain secret headers by embedding a backslash in URLs. Attackers can use prompt injection or user-supplied URLs so urlparse() matches a trusted hostname while requests connects to an attacker host, leaking Authorization or API key headers.",
+    "summaryJa": "llama-index-tools-requestsのRequestsToolSpecには、URLパーサーの差異を突く脆弱性が存在します。URL内にバックスラッシュを含めることでurlparseとrequestsの挙動に乖離が生じ、信頼されたホスト名に見せかけて攻撃者のホストへ接続させ、認証ヘッダーやAPIキーを漏洩させる恐れがあります。",
+    "category": "ai-library",
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-02T17:17:41.110Z",
+    "lastModifiedAt": "2026-12-04T16:38:28.523Z",
+    "fetchedAt": "2026-12-05T03:12:07.428Z",
+    "llmStatus": "ok"
+  },
+  {
     "id": "CVE-2026-139896",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139896",
     "descriptionEn": "A vulnerability was identified in the Machine Learning feature of Kibana. An authenticated attacker with the required Machine Learning privileges could submit a specially crafted payload that leads to uncontrolled resource consumption. This can cause the Kibana process to crash, resulting in a denial of service.\n\nOn the 8.19 line from 8.19.21, the 9.4 line from 9.4.6, and the 9.5 line from 9.5.2, exploitation requires Machine Learning: All and an Elasticsearch cluster privilege that permits pipeline simulation, such as read_pipeline. On earlier affected releases, Machine Learning: Read is sufficient.",
@@ -1907,6 +1881,45 @@
     "severity": null,
     "publishedAt": "2026-11-30T14:20:23.333Z",
     "lastModifiedAt": "2026-11-30T14:20:23.333Z",
+    "fetchedAt": "2026-12-01T10:16:28.029Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-139799",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139799",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/shmem: hold off eviction in shmem_writeout()\n\nOnce shmem_writeout() has moved the folio from the page cache to the\nswap cache, the folio lock no longer keeps the inode alive: truncation\nand eviction find a swap entry, free it and do not wait for anybody.\nThat did not matter as long as swap_writeout() was the last thing the\nfunction did.  But since it puts the folio back when swap_writeout()\nreturns AOP_WRITEPAGE_ACTIVATE, it uses the mapping and the inode\nafterwards:\n\n  reclaim                               last close of an unlinked file\n  shmem_writeout()\n    shmem_delete_from_page_cache()\n    swap_writeout()\n      zswap_store() fails               shmem_evict_inode()\n      writeback is disabled               shmem_truncate_range()\n      return AOP_WRITEPAGE_ACTIVATE         shmem_free_swap()\n                                        destroy_inode()\n                                        ... RCU grace period, freed\n    shmem_add_to_page_cache(mapping)\n      xas_lock_irq()            <- use after free\n\nswap_writeout() behaves that way if zswap is enabled, cannot take the\nfolio and the memcg or one of its ancestors has memory.zswap.writeback\nset to 0.\n\nshmem_unuse() already added infrastructure to deal with that.\nReuse info->stop_eviction to protect the inode during writeout. Increment\nit before removing the folio from the page cache, and decrement it after\nswap_writeout() and any attempted reinsertion and inode accounting.\nIn shmem_evict_inode(), wait for the counter to reach zero even if\nswapoff has already removed the inode from the swap list. Add some helpers\nto make the code easier to digest.\n\nThere is a known remaining issue with two swapoffs racing, and the empty\nlist check not being able to detect that race. That will be addressed\nseparately later.\n\nFix generated by an LLM and sent by Josef Bacik in private.\n\n[ david: code cleanups; improve description ]",
+    "summaryJa": "Linuxカーネルのmm/shmemにおけるメモリ管理の脆弱性です。shmem_writeout()関数内でfolioをスワップキャッシュへ移動した後、inodeの解放タイミングが適切に制御されないため、解放済みの領域にアクセスするUse-After-Freeが発生するおそれがあります。対策として、書き込み処理中にinodeの削除（eviction）を遅延させる機構が追加されています。",
+    "category": "other",
+    "cvssScore": 7,
+    "severity": "HIGH",
+    "publishedAt": "2026-11-30T14:20:14.250Z",
+    "lastModifiedAt": "2026-12-01T06:17:49.973Z",
+    "fetchedAt": "2026-12-01T10:16:28.029Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-139437",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139437",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: take i_rwsem for the direct I/O write fallback\n\nCommit c0e473a0d226 (\"block: fix race between set_blocksize and read\npaths\") closed a race between set_blocksize() and block device I/O: with\nlarge sector size support, set_blocksize() can change i_blkbits and the\nmapping's minimum folio order while a concurrent reader still holds a\nfolio of the old, smaller order, leading to crashes. In particular, it\nmade blkdev_write_iter() wrap buffered writes in inode_lock_shared().\n\nHowever, the direct I/O fallback path was missed in that conversion.\nblkdev_write_iter() passes blkdev_buffered_write() as an argument to\ndirect_write_fallback() with no lock held. A direct write that completes\nonly partially then finishes as a buffered write with no protection.\n\nThis can cause a BUG by racing partial direct writes against\nioctl(BLKBSZSET). Writer threads issue O_DIRECT pwritev() with a\ntwo-segment iovec whose second segment is an unreadable PROT_NONE\nmapping. The direct path then writes the first segment, fails to pin the\nsecond, and returns short, entering the fallback. A second thread keeps\ntoggling the second segment's protection so that some fallbacks get past\nfault_in_iov_iter_readable() and reach the page cache, a third thread\npopulates the page cache with folios of the current block size via\npread() and readahead(), and a fourth thread toggles the block size\nbetween 512 bytes and 64K with BLKBSZSET. The minimum folio order only\nmoves with block sizes above PAGE_SIZE, i.e. with\nCONFIG_TRANSPARENT_HUGEPAGE raising BLK_MAX_BLOCK_SIZE to 64K.\n\nOn a CONFIG_DEBUG_VM kernel this yields the following BUG:\n\n  page dumped because: VM_BUG_ON_FOLIO(folio_order(folio) < mapping_min_folio_order(mapping))\n  kernel BUG at mm/filemap.c:858!\n  Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI\n  RIP: 0010:__filemap_add_folio+0x860/0x8d0\n  Call Trace:\n   filemap_add_folio+0xc9/0x1f0\n   __filemap_get_folio_mpol+0x240/0x660\n   iomap_write_begin+0xa87/0xd70\n   iomap_file_buffered_write+0x304/0x6a0\n   blkdev_write_iter+0x255/0x510\n   do_iter_readv_writev+0x23d/0x3c0\n   vfs_writev+0x211/0x7d0\n   do_pwritev+0x121/0x190\n   do_syscall_64+0x121/0x630\n   entry_SYSCALL_64_after_hwframe+0x77/0x7f\n\nThe same workload also trips WARN_ON_ONCE(pos >= folio_pos(folio) +\nfsize) in iomap_trim_folio_range().\n\nFix this by calling blkdev_buffered_write() in the fallback path under\ninode_lock_shared(), matching the plain buffered-write branch. With the\nfix the same workload runs clean.\n\nA short IOCB_NOWAIT direct write reaches the same fallback. Taking\ni_rwsem there can now block behind set_blocksize(), and the fallback\nalready blocks on writeback of the data it copied in\ndirect_write_fallback(). blkdev_write_iter() already rejects a purely\nbuffered IOCB_NOWAIT write with -EOPNOTSUPP, so do not enter the\nfallback for IOCB_NOWAIT at all: return the bytes the direct path\nalready wrote, or -EAGAIN if none, and let the caller retry.\n\nThe reproducer used was written by an LLM, and is available at [1].\n\n[1] https://gist.github.com/tzussman/69d06bc57d42a42989eb038b1b5aeb74",
+    "summaryJa": "LinuxカーネルのブロックデバイスにおけるダイレクトI/Oの書き込みフォールバック処理において、inode_lock_shared()の取得が漏れていた問題が修正されました。これにより、set_blocksize()と部分的なダイレクトI/O書き込みの競合に起因するカーネルパニック（BUG）やメモリ管理の不整合を防ぎます。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-11-30T14:19:13.963Z",
+    "lastModifiedAt": "2026-11-30T14:19:13.963Z",
+    "fetchedAt": "2026-12-01T10:16:28.029Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-139248",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-139248",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nocteontx2: Fix use-after-free of qos node in delete path\n\nhash_del_rcu() only unlinks the node; a reader that already holds the\nbucket iterator still uses the node.  The immediate kfree() has no\ngrace period, so a concurrent transmit on a socket whose skb priority\ncarries the deleted classid reads node->classid / node->qid from freed\nmemory (use-after-free in the softirq transmit path).\n\nFix this by calling synchronize_net() before the node is freed, as\nmlx5e does.\n\nFound during a static-analysis-assisted audit: candidate sites were\nsurfaced by a Coccinelle rule, and the reader/writer paths were\nconfirmed by LLM-assisted (GLM-5.3) code inspection.  The issue was\nnot observed at runtime; it is identified by code inspection only.",
+    "summaryJa": "Linuxカーネルのocteontx2ドライバにおいて、QoSノードの削除パスにおける解放済みメモリの参照（解放後使用）の脆弱性が存在します。ハッシュからノードを削除した後の即座なメモリ解放により、並行して実行される送信パスで解放済みメモリへのアクセスが発生するおそれがあります。対策として、メモリ解放前にsynchronize_net()を呼び出して適切なgrace periodを設けるように修正されています。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-11-30T14:18:47.207Z",
+    "lastModifiedAt": "2026-11-30T14:18:47.207Z",
     "fetchedAt": "2026-12-01T10:16:28.029Z",
     "llmStatus": "ok"
   },
@@ -3155,7 +3168,7 @@
     "severity": "HIGH",
     "publishedAt": "2026-11-12T17:17:29.040Z",
     "lastModifiedAt": "2026-12-12T04:17:28.060Z",
-    "fetchedAt": "2026-12-13T09:20:32.053Z",
+    "fetchedAt": "2026-12-14T09:44:49.395Z",
     "llmStatus": "ok"
   },
   {
