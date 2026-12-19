@@ -1,131 +1,27 @@
 [
   {
-    "id": "CVE-2026-154377",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154377",
-    "descriptionEn": "AxonHub before 1.0.0-rc.6 contains a missing authorization vulnerability that allows authenticated users to read other projects' RequestExecution data by querying the GraphQL node resolver. Attackers with any account or service account API key can enumerate sequential RequestExecution IDs on /admin/graphql to read stored LLM request and response bodies and headers.",
-    "summaryJa": "AxonHubの1.0.0-rc.6未満には、認証済みユーザーがGraphQLノードリゾルバーを介して他プロジェクトのRequestExecutionデータを閲覧できる不十分な認可の脆弱性が存在します。任意の有効なアカウントやサービスアカウントのAPIキーを持つ攻撃者は、順次割り当てられるRequestExecution IDを列挙することで、保存されたLLMのリクエストおよびレスポンスのボディやヘッダーを不正に読み取ることができます。",
+    "id": "CVE-2026-155368",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155368",
+    "descriptionEn": "Prowler 5.8.0 through 5.55.0 contains a missing authorization vulnerability in Lighthouse AI viewsets that declare no required_permissions, allowing any authenticated tenant member access. Attackers with minimal roles can request lighthouse-configurations or lighthouse/providers fields to obtain decrypted LLM API keys and Bedrock AWS keys, or repoint provider base_url to attacker servers.",
+    "summaryJa": "Prowler 5.8.0から5.55.0までのLighthouse AIビューセットにおいて、必要な権限が宣言されていないため認可不備の脆弱性が存在します。認証されたテナントメンバーであれば誰でもアクセス可能であり、最小限の権限を持つ攻撃者がLLMのAPIキーやAWS Bedrockキーを復元して取得したり、プロバイダのベースURLを攻撃者のサーバーに向け替えることが可能です。",
     "category": "ai-service",
-    "cvssScore": 6.5,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-16T18:19:29.553Z",
+    "cvssScore": 7.6,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-17T23:21:13.877Z",
+    "lastModifiedAt": "2026-12-18T16:22:28.447Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154724",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154724",
+    "descriptionEn": "Agentica before 1.6.6 contains a sandbox escape vulnerability that allows attackers with sandboxed command execution to run host commands by planting a nested git repository with core.fsmonitor set. Attackers can use prompt injection to add the nested repository as a gitlink, triggering host git status to execute the fsmonitor command and access hidden files and credentials.",
+    "summaryJa": "Agenticaの1.6.6未満にはサンドボックス脱走の脆弱性が存在します。ネストされたGitリポジトリとcore.fsmonitorを利用してプロンプトインジェクション経由でホストコマンドを実行し、機密情報にアクセスすることが可能です。",
+    "category": "ai-service",
+    "cvssScore": 8.8,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-17T15:25:47.023Z",
     "lastModifiedAt": "2026-12-17T22:04:00.777Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-146221",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146221",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: do not pass a BPF reqsk to an MPTCP listener\n\nA slab-out-of-bounds write and a panic can occur if a tc BPF program\nthat validates SYN cookies assigns an ACK to a TCP listener, and the ACK\nthen goes to an MPTCP listener of the same SO_REUSEPORT group.\n\nbpf_sk_assign_tcp_reqsk() attaches a plain TCP request sock to the skb,\nand returns -EINVAL if the program passes in an MPTCP listener. But\ninet_steal_sock() and inet6_steal_sock() select a listener again from\nthe SO_REUSEPORT group of the listener that was passed in, and the\nresult can be an MPTCP listener. cookie_bpf_check() then passes the\nrequest sock to mptcp_subflow_init_cookie_req(), which writes to members\nof the larger struct mptcp_subflow_request_sock, so the writes can land\nin the next object of the slab.\n\nThe fix used here is to drop the segment in cookie_bpf_check() if the\nlistener is an MPTCP listener. The connection then fails, instead of\ncorrupting the memory.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\na tc BPF program validating SYN cookies -- the one from the BPF\nselftests -- and an SO_REUSEPORT group with a TCP listener and an MPTCP\none, the latter being selected. With KASAN, the original version of this\npatch reported:\n\n  BUG: KASAN: slab-out-of-bounds in mptcp_subflow_init_cookie_req\n  Write of size 1 at addr ... by task python3\n   mptcp_subflow_init_cookie_req\n   cookie_bpf_check\n   cookie_v4_check\n   tcp_v4_do_rcv\n   tcp_v4_rcv\n\nWithout debug options, and with request sockets of half-open connections\nnext to the corrupted one, the kernel panicked a second later, when the\ntimer of a request socket fired:\n\n  BUG: kernel NULL pointer dereference, address: 000000000000058f\n  #PF: supervisor read access in kernel mode\n  #PF: error_code(0x0000) - not-present page\n  Oops: Oops: 0000 [#1] SMP NOPTI\n  CPU: 3 UID: 0 PID: 0 Comm: swapper/3 Not tainted 7.4.0-rc1+ #1 PREEMPT(lazy)\n  RIP: 0010:tcp_syn_ack_timeout+0xd/0x30\n  Call Trace:\n   <IRQ>\n   reqsk_timer_handler+0x22e/0x500\n   call_timer_fn+0x2a/0x140\n   __run_timers+0x1f7/0x280\n   run_timer_softirq+0x49/0xf0\n   handle_softirqs+0xfa/0x300\n   __irq_exit_rcu+0xb5/0xf0\n   sysvec_apic_timer_interrupt+0x73/0x80\n   </IRQ>\n  Kernel panic - not syncing: Fatal exception in interrupt\n\n[ Shorter comment. Commit message: how the issue was found, its\n  symptoms, and that the connection then fails. ]",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": 8.1,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-16T16:19:46.283Z",
-    "lastModifiedAt": "2026-12-17T15:23:47.557Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "failed"
-  },
-  {
-    "id": "CVE-2026-146206",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146206",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: openvswitch: make transport checksums writable\n\nOVS can still rewrite an IP address after transport-header extraction\nfails. The checksum helpers check skb->len, which includes non-linear\ndata, before directly accessing the L4 checksum. If the transport header\nwas not pulled into the linear head, the checksum update can read or\nwrite beyond it.\n\nCall skb_ensure_writable() before IPv4 TCP/UDP and IPv6 TCP/UDP/ICMPv6\nchecksum updates. Save the original addresses and reload header pointers,\nsince even a failed pull can move the skb head.\n\nKeep failures nonfatal to preserve the existing policy of rewriting IP\naddresses when the transport header is unavailable. A failed pull or\nunshare may leave a stale checksum or CHECKSUM_PARTIAL seed; the receiver\nmay discard the packet.\n\nThe issue was found by an LLM.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": 7.7,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-16T16:19:44.377Z",
-    "lastModifiedAt": "2026-12-17T15:23:46.220Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "failed"
-  },
-  {
-    "id": "CVE-2026-146197",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146197",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nhugetlbfs: fix unmapping folios from private VMAs\n\nhugetlb_unmap_file_folio() assumes vm_private_data points to a struct\nhugetlb_vma_lock when hugetlb_vma_trylock_write() fails. Since hugetlb VMA\nlocking was extended to private VMAs, this can also happen when\nvm_private_data contains a resv_map pointer; treating it as a\nhugetlb_vma_lock corrupts memory and can cause crashes or hangs.\n\nOnly take the VMA lock when a shareable lock exists, as additional locking\nis only needed for PMD table sharing. The fault mutex and i_mmap_rwsem\nalready provide the required protection for private VMAs.\n\nFix generated by an LLM and sent by Josef Bacik in private.\n\n[david@kernel.org: simplify description and comment]\n\n fs/hugetlbfs/inode.c |   10 ++++++++++\n 1 file changed, 10 insertions(+)",
-    "summaryJa": "LinuxカーネルのhugetlbfsにおけるプライベートVMAからのフォリオアンマッピング処理に脆弱性が存在します。プライベートVMAのvm_private_dataにはresv_mapポインタが含まれる場合があるにもかかわらず、hugetlb_vma_lockとして誤って処理するため、メモリ破損やシステムクラッシュを引き起こす可能性があります。共有可能なロックが存在する場合のみVMAロックを取得するように修正されました。",
-    "category": "other",
-    "cvssScore": 7.8,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-16T16:19:42.490Z",
-    "lastModifiedAt": "2026-12-17T15:23:45.573Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-146162",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146162",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: pm: don't let listeners pin their netns\n\nFor a \"signal\" endpoint with a port, the in-kernel path manager creates a\nlistening MPTCP socket with sock_create_kern(). This socket is released\nwhen the endpoint is deleted or, failing that, by pm_nl_exit_net() when the\nnetwork namespace is dismantled.\n\nThe MPTCP socket itself holds no reference on the namespace. But its first\nsubflow is created by mptcp_subflow_create_socket(), which always calls\nsk_net_refcnt_upgrade(). So the namespace cannot be dismantled before\nthe listener is released, and the listener is not released before the\nnamespace is dismantled: unless somebody deletes the endpoint, both stay\naround for ever once the last process of the namespace is gone.\n\n  unshare -Urn sh -c 'ip link set lo up;\n                      ip mptcp endpoint add 127.0.0.1 port 4321 signal'\n\nleaks a namespace, with everything it contains, each time it is run. It\nremains charged to the user's max_net_namespaces limit.\n\nOnly take the reference if the MPTCP socket has one. A listening TCP\nsocket has no timer of its own, and request sockets of a dead namespace are\ntaken care of by inet_twsk_purge().\n\nThe sockets cloned from that listener for incoming MP_JOIN requests do\nneed the reference, for their timers, but inherit sk_net_refcnt == 0. Take\nit when they are created, with __sk_net_refcnt_upgrade(), from the\nprevious commit, as this is done in atomic context, and drop the\nconnection request if the namespace is already going away.\n\nThe TCP listener of such an endpoint is now a plain kernel socket, like\nthe MPTCP socket it belongs to: it is not counted in \"sockets: used\" in\n/proc/net/sockstat any more, and its destruction is not broadcast to the\nlisteners of the SKNLGRP_INET*_TCP_DESTROY sock_diag groups.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\nthe command above, run 1000 times by an unprivileged user. Without this\npatch, all the network namespaces were leaked:\n\n  result: 1000 network namespaces made, 0 taken down, 1000 are left\n\n[ Use __sk_net_refcnt_upgrade(), from the previous commit, instead of an\n  open-coded copy of sk_net_refcnt_upgrade(), with maybe_get_net() like\n  rds_tcp_tune(). Shorter comments, and describe the condition: any\n  kernel msk. Commit message: how the issue was found, and its\n  symptoms. ]",
-    "summaryJa": "LinuxカーネルのMPTCPパスマネージャーにおいて、ポート付きの「signal」エンドポイント作成時にリスニングソケットがネットワーク名前空間の参照カウントを適切に保持してしまう問題があります。これにより、エンドポイントが削除されない限りネットワーク名前空間が解放されず、名前空間リークを引き起こす脆弱性が存在します。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-16T16:19:34.580Z",
-    "lastModifiedAt": "2026-12-16T16:19:34.580Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-146158",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146158",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: bounce user PI when writes may remap reference tags\n\nOn an io_uring O_DIRECT write, bio_integrity_map_user() can attach the\ncaller's protection information (PI) buffer directly to the bio. The\nblock layer pins the pages for reading, but reference-tag remapping can\nwrite to those same pages.\n\nA caller with write access to a block device whose integrity profile\nenables reference-tag remapping can therefore modify a page it can\nonly map for reading. In testing, remapping changed a tag in the page\ncache of a read-only file. With a PI buffer backed by the shared zero\npage, the kernel faulted during remapping.\n\nUse the existing bounce-buffer path for REQ_OP_WRITE when the queue's\nintegrity profile has BLK_INTEGRITY_REF_TAG set. This copies the PI\nbuffer into kernel memory before remapping, so the caller's buffer\nretains its original reference tags.\n\nI found this issue during a source review assisted by an LLM.",
-    "summaryJa": "Linuxカーネルのブロックレイヤーにおいて、io_uringを用いたO_DIRECT書き込み時に参照タグのリマッピング処理が読み取り専用のページキャッシュを変更してしまう脆弱性が存在します。この問題により、整合性プロファイルでリマッピングが有効な場合に、読み取り専用でマッピングされたページが書き換えられるか、共有ゼロページでカーネル障害が発生するおそれがあります。対策として、キューの整合性プロファイルが参照タグリマッピングを設定している書き込み操作に対して、既存のバウンスバッファパスを使用するように修正されました。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-16T16:19:34.100Z",
-    "lastModifiedAt": "2026-12-16T16:19:34.100Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-146132",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146132",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmac802154: free a replaced child\n\nWhen an associated child retransmits an ASSOC REQ, the coordinator\nremoves the old entry from the list but never frees it.  It also\nincrements wpan_dev->nchildren even though the number of children\nhas not changed.\n\nFree the old entry and increment nchildren only when adding a new child.\n\nWith alloc_addr=0 the lookup in cfg802154_device_is_child() matches:\n300 retransmissions from one peer leak 300 kmalloc-32 objects and make\nthe association table look full.\n\nI found this during an LLM-assisted code review and reproduced it with\nmac802154_hwsim.\n\nAfter 501 retransmissions, the kmalloc-32 object count stayed at 840\nwith the series applied.  On the unpatched kernel it rose from 780 to\n1260.  Kernel selftests were not run.",
-    "summaryJa": "Linuxカーネルのmac802154サブシステムにおいて、関連付けられた子デバイスが再送を行った際に古いエントリが解放されず、メモリリークおよび子カウンタの不正な増加が発生する脆弱性。コーディネーターが古いエントリを削除する際に解放処理を追加し、新規追加時のみカウンタをインクリメントするように修正されました。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-16T16:19:30.497Z",
-    "lastModifiedAt": "2026-12-16T16:19:30.497Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-146131",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146131",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmac802154: look up children by extended address\n\nThe source address of an ASSOC REQ is always an extended address, but\nmac802154_process_association_req() builds the lookup key with the\naddress mode chosen for the new child.  With alloc_addr=1 the new child\nhas short-address mode, and cfg802154_pan_device_is_matching() rejects\nshort-mode queries, so the lookup never matches.  Every retransmission\nis then appended as a new child, consuming an association slot and a\nshort address.\n\nLook up the existing child by its extended address.\n\nWith max_associations=2, two association requests from the same peer\nexhaust all available slots and prevent another peer from associating.\n\nI found this during an LLM-assisted code review and reproduced it with\nmac802154_hwsim.\n\nIn a separate mac802154_hwsim test, 64 requests from the same peer\nleft 64 child entries on the unpatched kernel.  With both patches\napplied, the same test left one entry.  Kernel selftests were not run.",
-    "summaryJa": "Linuxカーネルのmac802154サブシステムにおいて、アソシエーション要求の処理時に子ノードの検索キーが誤ったアドレスモードで構築される脆弱性があります。これにより、再送要求ごとに新しい子ノードが追加され、アソシエーションスロットが枯渇してサービス拒否（DoS）を引き起こす可能性があります。",
-    "category": "other",
-    "cvssScore": 7.1,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-16T16:19:30.303Z",
-    "lastModifiedAt": "2026-12-17T15:23:39.673Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-146097",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146097",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: FCP: avoid leaking uninitialized heap memory in fcp_ioctl_cmd()\n\nfcp_ioctl_cmd() allocates the request/response buffer with kmalloc(). If\nuserspace invokes FCP_IOCTL_CMD with opcode == FCP_USB_REBOOT,\nreq_size == 0, and resp_size > 0 (up to 4096 bytes), fcp_usb() returns 0\nearly on -ESHUTDOWN or -EPROTO without writing resp_data, and\nfcp_ioctl_cmd() copies uninitialized heap memory back to userspace.\n\nAllocate the buffer with kzalloc() and zero resp_data on the early-return\npath in fcp_usb().\n\nFound by LLM-assisted static analysis and compile-tested on x86_64.",
-    "summaryJa": "LinuxカーネルのALSAサブシステムにおけるFCPドライバのfcp_ioctl_cmd()には、初期化されていないヒープメモリがユーザー空間に漏洩する脆弱性があります。特定の条件で早期リターンが発生した際にレスポンスバッファが適切に初期化されないことが原因です。kzalloc()を使用してバッファをゼロクリアすることでこの問題が修正されます。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-16T16:19:25.313Z",
-    "lastModifiedAt": "2026-12-16T16:19:25.313Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-146093",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146093",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure\n\nalloc_branch_attr() gets the branch attribute from\nmlx5e_clone_flow_attr_for_post_act(), which also allocates its\nparse_attr. When the branch action cannot be offloaded, the error path\nfrees the attribute but not its parse_attr, leaking it.\n\nThis happens, for example, when a police action's conform and exceed\nactions are both jumps: the exceed action fails with \"Cannot offload\nflows with nested jumps\".\n\nFree the parse_attr too.\n\nFound by LLM-assisted code inspection, while reviewing a fix for a\ndouble free on the same error path.\n\nReproduced on ConnectX-6 Dx in switchdev mode, with kmemleak, by\nfailing 50 times to offload such a filter on the uplink representor:\n\n  tc filter add dev $UPLINK ingress protocol ip flower skip_sw \\\n          dst_ip 192.0.2.2 action police rate 1mbit burst 20k \\\n          conform-exceed jump 1 / jump 1 action pass action drop\n\nWithout this patch, kmemleak reported 29 unreferenced 4096-byte\nobjects, all allocated by mlx5e_clone_flow_attr_for_post_act() from\nalloc_branch_attr(). With it, kmemleak reported none.",
-    "summaryJa": "Linuxカーネルのmlx5eドライバにおいて、TC（Traffic Control）の分岐属性割り当て失敗時のエラー処理に不備が存在します。分岐アクションのオフロードに失敗した際、parse_attrが解放されずにメモリリークを引き起こします。この問題を修正するため、エラーパスでparse_attrも適切に解放するように変更されました。",
-    "category": "other",
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-16T16:19:24.820Z",
-    "lastModifiedAt": "2026-12-16T16:19:24.820Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
     "llmStatus": "ok"
   },
@@ -133,105 +29,105 @@
     "id": "CVE-2026-146074",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146074",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: do not BUG on an unreadable urgent byte\n\ntcp_urg() checks that the urgent byte offset is within skb->len and\nthen calls skb_copy_bits(). The byte can still lie in an unreadable\nDevice Memory fragment. In that case skb_copy_bits() returns -EFAULT\nand tcp_urg() calls BUG().\n\nMark the byte as TCP_URG_READ when the copy fails. Leaving\nTCP_URG_NOTYET pending lets a later segment retry the old urgent\npointer: the unsigned offset can wrap into that segment's TCP header\nand return a header byte through MSG_OOB. Clearing urg_data instead\nwould drop the urgent-byte hole and make ordinary recvmsg() hit\n-EFAULT on the unreadable byte. TCP_URG_READ prevents the retry and\nlets the receive path skip the hole until copied_seq passes urg_seq.\n\nA custom LLM agent developed by the authors found this issue.\nThe author manually reviewed the root cause and tested the reproducer\nand fix. A test-only netfilter module put a loopback MSG_OOB byte\nin an unreadable skb fragment. On a 7.4.0-rc2 KASAN kernel, the\noriginal code hit BUG(). The return-only fix avoided the BUG but let\na later MSG_OOB read return a byte from the next TCP header. With\nthis fix, that read returned -EINVAL, and a normal MSG_OOB control\nstill returned its byte. A test-only KUnit case seeded TCP_URG_READ\non a synthetic NET_IOV_DMABUF skb and confirmed that a successful\nMSG_SOCK_DEVMEM read clears it. Device Memory hardware was not tested.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのtcp_urg()において、デバイスメモリフラグメント内の読込不能な緊急バイトの処理時にBUG()が発生する脆弱性です。コピー失敗時に該当バイトをTCP_URG_READとしてマークすることで、不正な再試行やカーネルのクラッシュを防ぎます。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-16T16:19:22.240Z",
     "lastModifiedAt": "2026-12-16T16:19:22.240Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146043",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146043",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: drain the queues of a listen() that fails\n\nIf listen() fails on a TCP socket that has listened before, the sockets\nof connections from the earlier listen() can leak, together with their\nnetwork namespace.\n\ninet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and\nhash(), and its error path sets TCP_CLOSE again, then purges the Fast\nOpen RST queue since commit 342e62fd34c2 (\"tcp: purge Fast Open RST\nqueue when listen() fails\"), but not the accept queue. Pending request\nsocks outlive an earlier listen() and still point to the socket, so in\nTCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,\nwith their new child. These entries, and the sockets that they hold,\nare never freed, since close() drains this queue only in TCP_LISTEN and\nthe next listen() stores NULL in rskq_accept_head.\n\nThe fix used here is to call inet_csk_listen_stop() after the error path\nsets TCP_CLOSE, which also purges the RST queue, except for an MPTCP\nsubflow, which needs mptcp_subflow_queue_clean() first: only its RST\nqueue is purged here, and mptcp_listen() has to drain its accept queue,\nwhich is done in the next patch, \"mptcp: drain the queues of a listen()\nthat fails\".\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\nrun as an unprivileged user: listen() failing with EADDRINUSE in a loop,\nwhile the connections of an earlier listen() complete. Without this\npatch, sockets were leaked, and network namespaces too when each round\nwas in its own one, without any message from the kernel:\n\n  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left\n  [...]\n  result: namespaces: 1000 made, 694 taken down, 306 left\n\n[ Shorter comments. Commit message: how the issue was found, and its\n  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the\n  accept queue. ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのTCPソケットにおいて、listen()が失敗した際にアクセスクューや接続済みソケットが解放されずリークする脆弱性があります。失敗時のエラー処理でinet_csk_listen_stop()が呼ばれないことが原因で、ソケットおよびネットワーク名前空間のリークを引き起こします。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-16T16:19:18.380Z",
     "lastModifiedAt": "2026-12-16T16:19:18.380Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146033",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146033",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack\n\nct_seq_show() takes a reference on a conntrack it found by a lockless\nwalk of the hash table, but never checks that the conntrack is\nconfirmed.  nf_conntrack is SLAB_TYPESAFE_BY_RCU, so between\nct_get_next() and refcount_inc_not_zero() the entry can be freed and\nits slot reused by init_conntrack() for a new, unconfirmed conntrack.\nThe increment then succeeds and the dump prints a conntrack that is not\nin any table.  nf_ct_key_equal(), gc_worker_skip_ct() and early_drop()\nreject unconfirmed entries for this reason.\n\nSince commit 2ad9d7747c10 (\"netfilter: conntrack: free extension area\nimmediately\") this is also a use-after-free.  An unconfirmed conntrack\ncan still grow its extension area, for example when an nft ct helper\nobject attaches a helper, and nf_ct_ext_add() then frees the old\nct->ext through krealloc().  seq_print_acct() and ct_show_delta_time()\nread ct->ext without a lock, so the dump can read the freed buffer and\nprint what it finds there as counters or a time delta.\n\nSkip entries that are not confirmed.\n\nFound with afb-afl, an LLM-driven kernel audit/repro pipeline; the fix\nand this changelog were also drafted with LLM assistance.  Reproduced\non a KASAN build of mainline (v7.4-rc3+) that carried timing counters\nin ct_seq_show() (two ktime_get() per entry) but no added delay: an\nunprivileged user in its own user and network namespace churns UDP\nflows through an nft ct helper object while reading\n/proc/net/nf_conntrack, and KASAN reported a slab-use-after-free in\nct_seq_show() after 9 and 41 minutes in two runs.  The same build with\nthis patch ran the reproducer for 60 minutes with no report.  With only\nthis patch applied to a KASAN build, the conntrack_resize.sh selftest,\nwhich compares /proc/net/nf_conntrack with ctnetlink dumps, passed in\nthree runs.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのnetfilter conntrackにおいて、/proc/net/nf_conntrackの処理中に未確認のエントリがスキップされない問題が発生します。これにより、解放済みのバッファを参照してしまうuse-after-free脆弱性が引き起こされる可能性があります。この脆弱性は確認済みのエントリのみを処理するように修正することで解消されます。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-16T16:19:17.163Z",
     "lastModifiedAt": "2026-12-16T16:19:17.163Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146023",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146023",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv6: do not wait for a running gc in ip6_dst_gc()\n\nWith more than net.ipv6.route.gc_thresh cached routes, CPUs that\nallocate an IPv6 route while the route garbage collector runs can stall\nfor as many gc runs as there are CPUs waiting, with bottom halves\ndisabled.\n\nWhile more than net.ipv6.route.gc_thresh cached routes exist,\ndst_alloc() calls ip6_dst_gc(), which starts a gc run, fib6_run_gc(),\nunless the last one ended less than gc_min_interval ago. A gc run holds\nfib6_gc_lock with bottom halves disabled, and sets ip6_rt_last_gc, the\ntime at which the last gc run ended, only at its end. But ip6_dst_gc()\ntests ip6_rt_last_gc before it takes the lock, so each CPU that passes\nthe test during a gc run spins for the lock and then starts a gc run of\nits own.\n\nCommit 2ac3ac8f86f2 (\"ipv6: prevent fib6_run_gc() contention\") in v3.11\nfixed this contention, which it reported as soft lockups on a\nhigh-traffic router with many processors, by having ip6_dst_gc() only\ntry the lock unless the number of entries exceeded max_size. Commit\n14956643550f (\"ipv6: slight optimization in ip6_dst_gc\") in v3.16 made\nip6_dst_gc() wait for the lock again in all cases, on the premise that\nthe number of entries always exceeds max_size at that point. That does\nnot hold once gc_min_interval has passed since the last gc run.\n\nThe fix used here is to give ip6_dst_gc() a variant of fib6_run_gc(),\nfib6_try_run_gc(), which returns at once if another CPU holds\nfib6_gc_lock, and repeats the test of ip6_rt_last_gc under the lock.\n\nFound and fixed with an LLM; reproduced on an unmodified kernel with an\nLLM-generated reproducer in a 16-CPU KVM guest. Verified with the\nreproducer and IPv6 route selftests (fib_tests.sh, fib_nexthops.sh).\n\n[willemb: add lockdep_assert_held() and WRITE_ONCE() on ip6_rt_last_gc,\n expand commit message]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのIPv6ルーティングサブシステムにおいて、ガベージコレクション（GC）処理中のロック競合によりCPUがスタックしソフトロックアップを引き起こす脆弱性があります。ip6_dst_gc()関数が実行中のGCを待機しないように修正されました。",
+    "category": "other",
     "cvssScore": 7.5,
     "severity": "HIGH",
     "publishedAt": "2026-12-16T16:19:15.857Z",
     "lastModifiedAt": "2026-12-17T15:23:34.927Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146016",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146016",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nvsock/bpf: fix zero-length, MSG_OOB and MSG_ERRQUEUE reads\n\nOn a vsock socket in a sockmap, vsock_bpf_recvmsg() sends zero-length,\nMSG_OOB and MSG_ERRQUEUE reads down the sockmap path whenever the psock\nqueue has data or nothing is queued at all. That path copies from the\npsock queue and waits for data, and it handles none of these reads:\n\n - a zero-length read with data in the psock queue spins with the\n   socket lock held, and the delivery worker blocks on that lock;\n - MSG_ERRQUEUE consumes stream bytes from the psock queue, and the\n   zero-length MSG_ERRQUEUE read that MSG_ZEROCOPY users make to collect\n   completions gets -EAGAIN or blocks instead of reading the error\n   queue;\n - MSG_OOB consumes ordinary stream bytes or waits for data, where a\n   connected native socket returns -EOPNOTSUPP.\n\nHand these reads to __vsock_recvmsg(), the path of a socket outside a\nsockmap, which does not wait for any of them. They now take one path,\nso the order of the checks no longer matters.\n\nDiscovered by an LLM.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのvsockおよびbpfサブシステムにおいて、sockmap経由のvsock_bpf_recvmsg()がゼロ長読み取りやMSG_OOB、MSG_ERRQUEUEを正しく処理していなかった脆弱性です。これにより、ソケットロックを保持したまま無限ループに陥るなどの問題が発生していました。該当する読み取り処理を通常の__vsock_recvmsg()経路へ転送することで修正されています。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-16T16:19:15.017Z",
     "lastModifiedAt": "2026-12-16T16:19:15.017Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146015",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146015",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nvsock/bpf: release sock lock while waiting for data in recvmsg\n\nvsock_bpf_recvmsg() sleeps in vsock_msg_wait_data() with the socket lock\nheld, so the virtio delivery worker, which needs that lock, deadlocks\nwith the reader and all vsock rx on that worker stops.\n\nRelease the lock around the wait. The reader can then wake without\ndata, so the wait also has to loop; the fix needs both halves. The loop\nends on data, the timeout, a signal (the sleep returns at once while\none is pending), a lost transport after a failed connect(), or a state\nin which __vsock_recvmsg() would not wait. Those states go to\n__vsock_recvmsg(), so a non-blocking read now sees them before -EAGAIN.\nA blocking read interrupted by a signal now gets -EINTR, or restarts,\ninstead of -EAGAIN. One tested difference remains: a reader asleep at a\nvirtio transport reset gets -ENOTCONN, where a native socket gets\n-ECONNRESET (0 on seqpacket).\n\nDiscovered by an LLM.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのvsock/bpfにおいて、recvmsg関数がソケットロックを保持したままデータ待ちを行うため、仮想io配送ワーカーとの間でデッドロックが発生する脆弱性です。データ待機中はロックを解放しループ処理を行うように修正されました。この脆弱性はLLMによって発見されました。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-16T16:19:14.897Z",
     "lastModifiedAt": "2026-12-16T16:19:14.897Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146014",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146014",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: clear inet_opt in the child of an IPv6 listener\n\nWith SELinux, an IPv6 MPTCP listener and its children can cause a double\nfree of one CIPSO option, and then a use-after-free read of it, if\nNetLabel uses CIPSO for IPv4 and selects the IPv6 labels by address.\n\nmptcp_sk_clone_init() creates the child of a listener with\nsk_clone_lock(), as a byte copy of the listener, so each pointer in the\ncopy that the socket destructor frees has to be replaced or cleared.\nmptcp_copy_ip_options() duplicates inet_opt, the IPv4 options, for\nAF_INET, and mptcp_copy_ip6_options() duplicates the IPv6 options for\nAF_INET6. But an AF_INET6 socket has an inet_opt pointer too, and its\nchild keeps the listener's pointer.\n\nMPTCP does not support setsockopt(IP_OPTIONS), so that pointer is\nusually NULL. But if connect() gets a struct sockaddr_in,\nnetlbl_conn_setattr() does not look at the family of the socket, so the\nconnect() hook of SELinux can store a CIPSO option in inet_opt of an\nAF_INET6 MPTCP listener. inet_sock_destruct() then passes that option to\nkfree_rcu() for each child and again for the listener, and after a child\nhas freed it, another such connect() on the listener reads it in\ncipso_v4_sock_setattr().\n\nThe fix used here is to clear inet_opt of the child in\nmptcp_copy_ip6_options().\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\nwith SELinux, NetLabel -- CIPSO for some IPv4 addresses, and the\naddress-based selection used for IPv6 too -- and KASAN: an unprivileged\nuser calls connect() with an IPv4 address on an IPv6 MPTCP listener.\nWithout this patch, an object is freed twice:\n\n  BUG: KASAN: double-free in rcu_free_sheaf+0x23/0x100\n  Free of addr ffff888012c27a80 by task kworker/1:1/50\n  CPU: 1 UID: 0 PID: 50 Comm: kworker/1:1 Not tainted 7.4.0-rc1+ #1 PREEMPT(full)\n  Workqueue: events mptcp_worker\n  Call Trace:\n   <IRQ>\n   kasan_report_invalid_free+0xd4/0x1b0\n   check_slab_allocation+0xc2/0xf0\n   __rcu_free_sheaf_prepare+0x102/0x2a0\n   rcu_free_sheaf+0x23/0x100\n   rcu_do_batch+0x29a/0xf80\n   rcu_core+0x33c/0x830\n   handle_softirqs+0x212/0x980\n   do_softirq+0xb4/0xf0\n   </IRQ>\n   <TASK>\n   __local_bh_enable_ip+0x11c/0x150\n   mptcp_token_destroy+0x1c9/0x360\n   mptcp_destroy_common+0x2d9/0x430\n   mptcp_destroy+0x86/0x110\n   __mptcp_destroy_sock+0x176/0x350\n   mptcp_worker+0xbb5/0xf80\n  [...]\n  Allocated by task 176:\n  [...]\n   cipso_v4_sock_setattr+0x9b/0x3d0\n   netlbl_conn_setattr+0x3ac/0x500\n   selinux_netlbl_socket_connect_locked+0x102/0x210\n   selinux_netlbl_socket_connect+0x23/0x40\n   security_socket_connect+0x2e/0x60\n   __sys_connect_file+0xcb/0x200\n  [...]\n\nIn another case, the CIPSO option is used after having been freed:\n\n  BUG: KASAN: slab-use-after-free in cipso_v4_sock_setattr+0x3c7/0x3d0\n  Read of size 1 at addr ffff8880161c2f18 by task python3/177\n  CPU: 1 UID: 65534 PID: 177 Comm: python3 Not tainted 7.4.0-rc1+ #1 PREEMPT(full)\n  Call Trace:\n   <TASK>\n   kasan_report+0x101/0x140\n   cipso_v4_sock_setattr+0x3c7/0x3d0\n   netlbl_conn_setattr+0x3ac/0x500\n   selinux_netlbl_socket_connect_locked+0x102/0x210\n   selinux_netlbl_socket_connect+0x23/0x40\n   security_socket_connect+0x2e/0x60\n   __sys_connect_file+0xcb/0x200\n   __sys_connect+0xfd/0x130\n   __x64_sys_connect+0x72/0xd0\n  [...]\n\n[ Commit message: how the issue was found, and its symptoms ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのMPTCP実装において、IPv6リスナーの小階層ソケット生成時にinet_optが適切にクリアされない問題が存在します。SELinuxとNetLabelの組み合わせにより、CIPSOオプションの二重解放および解放後使用（Use-after-free）が発生し、カーネルのクラッシュや不正なメモリ操作を引き起こす可能性があります。",
+    "category": "other",
     "cvssScore": 7,
     "severity": "HIGH",
     "publishedAt": "2026-12-16T16:19:14.750Z",
     "lastModifiedAt": "2026-12-17T15:23:34.663Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146011",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146011",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: drain the queues of a listen() that fails\n\nSockets and their network namespace can leak, if a handshake completes\nwhile listen() fails on an MPTCP socket that has listened before.\n\nmptcp_listen() passes the first subflow through __inet_listen_sk() to\ninet_csk_listen_start(), which sets TCP_LISTEN, then calls get_port()\nand hash(), and sets TCP_CLOSE again if either fails. Until then the\nsubflow is in TCP_LISTEN, so a request sock of a previous listen() that\nstill points to it can get a new child and be added to the subflow's\naccept queue. But neither close() nor the next listen() frees what is\nqueued, and the earlier commit \"tcp: drain the queues of a listen() that\nfails\" only purges the RST queue of an MPTCP subflow, which needs\nmptcp_subflow_queue_clean() before a drain.\n\nThe fix used here is to call mptcp_subflow_queue_clean() and then\ninet_csk_listen_stop() on the subflow in mptcp_listen(), if\n__inet_listen_sk() returns an error with the subflow in TCP_CLOSE.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer of the previous commit, modified to use MPTCP\nsockets, on both sides. Without this patch, sockets were leaked, and\nnetwork namespaces too when each round was in its own one, without any\nmessage from the kernel:\n\n  result: request socks: 10000 made, 1151 left. Sockets: 64982 made, 5755 left\n  [...]\n  result: namespaces: 1000 made, 923 taken down, 77 left\n\n[ Shorter comment. Add a Fixes tag. Commit message: how the issue was\n  found, and its symptoms. ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのMPTCP実装において、listen()が失敗した際にサブフローのキューが適切に解放されない問題が存在します。これにより、ソケットおよびネットワーク名前空間のリソースリークが発生する可能性があります。修正として、エラー発生時にmptcp_subflow_queue_clean()とinet_csk_listen_stop()を呼び出してキューを適切に処理するように変更されました。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-16T16:19:14.363Z",
     "lastModifiedAt": "2026-12-16T16:19:14.363Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146010",
@@ -281,8 +177,8 @@
     "cvssScore": 7.8,
     "severity": "HIGH",
     "publishedAt": "2026-12-16T16:19:03.337Z",
-    "lastModifiedAt": "2026-12-17T23:21:10.043Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "lastModifiedAt": "2026-12-18T05:19:25.637Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "pending"
   },
   {
@@ -637,30 +533,134 @@
     "llmStatus": "pending"
   },
   {
-    "id": "CVE-2026-155368",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155368",
-    "descriptionEn": "Prowler 5.8.0 through 5.55.0 contains a missing authorization vulnerability in Lighthouse AI viewsets that declare no required_permissions, allowing any authenticated tenant member access. Attackers with minimal roles can request lighthouse-configurations or lighthouse/providers fields to obtain decrypted LLM API keys and Bedrock AWS keys, or repoint provider base_url to attacker servers.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": 7.6,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-17T23:21:13.877Z",
-    "lastModifiedAt": "2026-12-17T23:21:13.877Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
-  },
-  {
-    "id": "CVE-2026-154724",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154724",
-    "descriptionEn": "Agentica before 1.6.6 contains a sandbox escape vulnerability that allows attackers with sandboxed command execution to run host commands by planting a nested git repository with core.fsmonitor set. Attackers can use prompt injection to add the nested repository as a gitlink, triggering host git status to execute the fsmonitor command and access hidden files and credentials.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": 8.8,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-17T15:25:47.023Z",
+    "id": "CVE-2026-154377",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154377",
+    "descriptionEn": "AxonHub before 1.0.0-rc.6 contains a missing authorization vulnerability that allows authenticated users to read other projects' RequestExecution data by querying the GraphQL node resolver. Attackers with any account or service account API key can enumerate sequential RequestExecution IDs on /admin/graphql to read stored LLM request and response bodies and headers.",
+    "summaryJa": "AxonHubの1.0.0-rc.6未満には、認証済みユーザーがGraphQLノードリゾルバーを介して他プロジェクトのRequestExecutionデータを閲覧できる不十分な認可の脆弱性が存在します。任意の有効なアカウントやサービスアカウントのAPIキーを持つ攻撃者は、順次割り当てられるRequestExecution IDを列挙することで、保存されたLLMのリクエストおよびレスポンスのボディやヘッダーを不正に読み取ることができます。",
+    "category": "ai-service",
+    "cvssScore": 6.5,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-16T18:19:29.553Z",
     "lastModifiedAt": "2026-12-17T22:04:00.777Z",
     "fetchedAt": "2026-12-18T01:04:01.027Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146221",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146221",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: do not pass a BPF reqsk to an MPTCP listener\n\nA slab-out-of-bounds write and a panic can occur if a tc BPF program\nthat validates SYN cookies assigns an ACK to a TCP listener, and the ACK\nthen goes to an MPTCP listener of the same SO_REUSEPORT group.\n\nbpf_sk_assign_tcp_reqsk() attaches a plain TCP request sock to the skb,\nand returns -EINVAL if the program passes in an MPTCP listener. But\ninet_steal_sock() and inet6_steal_sock() select a listener again from\nthe SO_REUSEPORT group of the listener that was passed in, and the\nresult can be an MPTCP listener. cookie_bpf_check() then passes the\nrequest sock to mptcp_subflow_init_cookie_req(), which writes to members\nof the larger struct mptcp_subflow_request_sock, so the writes can land\nin the next object of the slab.\n\nThe fix used here is to drop the segment in cookie_bpf_check() if the\nlistener is an MPTCP listener. The connection then fails, instead of\ncorrupting the memory.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\na tc BPF program validating SYN cookies -- the one from the BPF\nselftests -- and an SO_REUSEPORT group with a TCP listener and an MPTCP\none, the latter being selected. With KASAN, the original version of this\npatch reported:\n\n  BUG: KASAN: slab-out-of-bounds in mptcp_subflow_init_cookie_req\n  Write of size 1 at addr ... by task python3\n   mptcp_subflow_init_cookie_req\n   cookie_bpf_check\n   cookie_v4_check\n   tcp_v4_do_rcv\n   tcp_v4_rcv\n\nWithout debug options, and with request sockets of half-open connections\nnext to the corrupted one, the kernel panicked a second later, when the\ntimer of a request socket fired:\n\n  BUG: kernel NULL pointer dereference, address: 000000000000058f\n  #PF: supervisor read access in kernel mode\n  #PF: error_code(0x0000) - not-present page\n  Oops: Oops: 0000 [#1] SMP NOPTI\n  CPU: 3 UID: 0 PID: 0 Comm: swapper/3 Not tainted 7.4.0-rc1+ #1 PREEMPT(lazy)\n  RIP: 0010:tcp_syn_ack_timeout+0xd/0x30\n  Call Trace:\n   <IRQ>\n   reqsk_timer_handler+0x22e/0x500\n   call_timer_fn+0x2a/0x140\n   __run_timers+0x1f7/0x280\n   run_timer_softirq+0x49/0xf0\n   handle_softirqs+0xfa/0x300\n   __irq_exit_rcu+0xb5/0xf0\n   sysvec_apic_timer_interrupt+0x73/0x80\n   </IRQ>\n  Kernel panic - not syncing: Fatal exception in interrupt\n\n[ Shorter comment. Commit message: how the issue was found, its\n  symptoms, and that the connection then fails. ]",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 8.1,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-16T16:19:46.283Z",
+    "lastModifiedAt": "2026-12-17T15:23:47.557Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "failed"
+  },
+  {
+    "id": "CVE-2026-146206",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146206",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: openvswitch: make transport checksums writable\n\nOVS can still rewrite an IP address after transport-header extraction\nfails. The checksum helpers check skb->len, which includes non-linear\ndata, before directly accessing the L4 checksum. If the transport header\nwas not pulled into the linear head, the checksum update can read or\nwrite beyond it.\n\nCall skb_ensure_writable() before IPv4 TCP/UDP and IPv6 TCP/UDP/ICMPv6\nchecksum updates. Save the original addresses and reload header pointers,\nsince even a failed pull can move the skb head.\n\nKeep failures nonfatal to preserve the existing policy of rewriting IP\naddresses when the transport header is unavailable. A failed pull or\nunshare may leave a stale checksum or CHECKSUM_PARTIAL seed; the receiver\nmay discard the packet.\n\nThe issue was found by an LLM.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 7.7,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-16T16:19:44.377Z",
+    "lastModifiedAt": "2026-12-17T15:23:46.220Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "failed"
+  },
+  {
+    "id": "CVE-2026-146197",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146197",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nhugetlbfs: fix unmapping folios from private VMAs\n\nhugetlb_unmap_file_folio() assumes vm_private_data points to a struct\nhugetlb_vma_lock when hugetlb_vma_trylock_write() fails. Since hugetlb VMA\nlocking was extended to private VMAs, this can also happen when\nvm_private_data contains a resv_map pointer; treating it as a\nhugetlb_vma_lock corrupts memory and can cause crashes or hangs.\n\nOnly take the VMA lock when a shareable lock exists, as additional locking\nis only needed for PMD table sharing. The fault mutex and i_mmap_rwsem\nalready provide the required protection for private VMAs.\n\nFix generated by an LLM and sent by Josef Bacik in private.\n\n[david@kernel.org: simplify description and comment]\n\n fs/hugetlbfs/inode.c |   10 ++++++++++\n 1 file changed, 10 insertions(+)",
+    "summaryJa": "LinuxカーネルのhugetlbfsにおけるプライベートVMAからのフォリオアンマッピング処理に脆弱性が存在します。プライベートVMAのvm_private_dataにはresv_mapポインタが含まれる場合があるにもかかわらず、hugetlb_vma_lockとして誤って処理するため、メモリ破損やシステムクラッシュを引き起こす可能性があります。共有可能なロックが存在する場合のみVMAロックを取得するように修正されました。",
+    "category": "other",
+    "cvssScore": 7.8,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-16T16:19:42.490Z",
+    "lastModifiedAt": "2026-12-17T15:23:45.573Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146162",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146162",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: pm: don't let listeners pin their netns\n\nFor a \"signal\" endpoint with a port, the in-kernel path manager creates a\nlistening MPTCP socket with sock_create_kern(). This socket is released\nwhen the endpoint is deleted or, failing that, by pm_nl_exit_net() when the\nnetwork namespace is dismantled.\n\nThe MPTCP socket itself holds no reference on the namespace. But its first\nsubflow is created by mptcp_subflow_create_socket(), which always calls\nsk_net_refcnt_upgrade(). So the namespace cannot be dismantled before\nthe listener is released, and the listener is not released before the\nnamespace is dismantled: unless somebody deletes the endpoint, both stay\naround for ever once the last process of the namespace is gone.\n\n  unshare -Urn sh -c 'ip link set lo up;\n                      ip mptcp endpoint add 127.0.0.1 port 4321 signal'\n\nleaks a namespace, with everything it contains, each time it is run. It\nremains charged to the user's max_net_namespaces limit.\n\nOnly take the reference if the MPTCP socket has one. A listening TCP\nsocket has no timer of its own, and request sockets of a dead namespace are\ntaken care of by inet_twsk_purge().\n\nThe sockets cloned from that listener for incoming MP_JOIN requests do\nneed the reference, for their timers, but inherit sk_net_refcnt == 0. Take\nit when they are created, with __sk_net_refcnt_upgrade(), from the\nprevious commit, as this is done in atomic context, and drop the\nconnection request if the namespace is already going away.\n\nThe TCP listener of such an endpoint is now a plain kernel socket, like\nthe MPTCP socket it belongs to: it is not counted in \"sockets: used\" in\n/proc/net/sockstat any more, and its destruction is not broadcast to the\nlisteners of the SKNLGRP_INET*_TCP_DESTROY sock_diag groups.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\nthe command above, run 1000 times by an unprivileged user. Without this\npatch, all the network namespaces were leaked:\n\n  result: 1000 network namespaces made, 0 taken down, 1000 are left\n\n[ Use __sk_net_refcnt_upgrade(), from the previous commit, instead of an\n  open-coded copy of sk_net_refcnt_upgrade(), with maybe_get_net() like\n  rds_tcp_tune(). Shorter comments, and describe the condition: any\n  kernel msk. Commit message: how the issue was found, and its\n  symptoms. ]",
+    "summaryJa": "LinuxカーネルのMPTCPパスマネージャーにおいて、ポート付きの「signal」エンドポイント作成時にリスニングソケットがネットワーク名前空間の参照カウントを適切に保持してしまう問題があります。これにより、エンドポイントが削除されない限りネットワーク名前空間が解放されず、名前空間リークを引き起こす脆弱性が存在します。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-16T16:19:34.580Z",
+    "lastModifiedAt": "2026-12-16T16:19:34.580Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146158",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146158",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: bounce user PI when writes may remap reference tags\n\nOn an io_uring O_DIRECT write, bio_integrity_map_user() can attach the\ncaller's protection information (PI) buffer directly to the bio. The\nblock layer pins the pages for reading, but reference-tag remapping can\nwrite to those same pages.\n\nA caller with write access to a block device whose integrity profile\nenables reference-tag remapping can therefore modify a page it can\nonly map for reading. In testing, remapping changed a tag in the page\ncache of a read-only file. With a PI buffer backed by the shared zero\npage, the kernel faulted during remapping.\n\nUse the existing bounce-buffer path for REQ_OP_WRITE when the queue's\nintegrity profile has BLK_INTEGRITY_REF_TAG set. This copies the PI\nbuffer into kernel memory before remapping, so the caller's buffer\nretains its original reference tags.\n\nI found this issue during a source review assisted by an LLM.",
+    "summaryJa": "Linuxカーネルのブロックレイヤーにおいて、io_uringを用いたO_DIRECT書き込み時に参照タグのリマッピング処理が読み取り専用のページキャッシュを変更してしまう脆弱性が存在します。この問題により、整合性プロファイルでリマッピングが有効な場合に、読み取り専用でマッピングされたページが書き換えられるか、共有ゼロページでカーネル障害が発生するおそれがあります。対策として、キューの整合性プロファイルが参照タグリマッピングを設定している書き込み操作に対して、既存のバウンスバッファパスを使用するように修正されました。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-16T16:19:34.100Z",
+    "lastModifiedAt": "2026-12-16T16:19:34.100Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146132",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146132",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmac802154: free a replaced child\n\nWhen an associated child retransmits an ASSOC REQ, the coordinator\nremoves the old entry from the list but never frees it.  It also\nincrements wpan_dev->nchildren even though the number of children\nhas not changed.\n\nFree the old entry and increment nchildren only when adding a new child.\n\nWith alloc_addr=0 the lookup in cfg802154_device_is_child() matches:\n300 retransmissions from one peer leak 300 kmalloc-32 objects and make\nthe association table look full.\n\nI found this during an LLM-assisted code review and reproduced it with\nmac802154_hwsim.\n\nAfter 501 retransmissions, the kmalloc-32 object count stayed at 840\nwith the series applied.  On the unpatched kernel it rose from 780 to\n1260.  Kernel selftests were not run.",
+    "summaryJa": "Linuxカーネルのmac802154サブシステムにおいて、関連付けられた子デバイスが再送を行った際に古いエントリが解放されず、メモリリークおよび子カウンタの不正な増加が発生する脆弱性。コーディネーターが古いエントリを削除する際に解放処理を追加し、新規追加時のみカウンタをインクリメントするように修正されました。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-16T16:19:30.497Z",
+    "lastModifiedAt": "2026-12-16T16:19:30.497Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146131",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146131",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmac802154: look up children by extended address\n\nThe source address of an ASSOC REQ is always an extended address, but\nmac802154_process_association_req() builds the lookup key with the\naddress mode chosen for the new child.  With alloc_addr=1 the new child\nhas short-address mode, and cfg802154_pan_device_is_matching() rejects\nshort-mode queries, so the lookup never matches.  Every retransmission\nis then appended as a new child, consuming an association slot and a\nshort address.\n\nLook up the existing child by its extended address.\n\nWith max_associations=2, two association requests from the same peer\nexhaust all available slots and prevent another peer from associating.\n\nI found this during an LLM-assisted code review and reproduced it with\nmac802154_hwsim.\n\nIn a separate mac802154_hwsim test, 64 requests from the same peer\nleft 64 child entries on the unpatched kernel.  With both patches\napplied, the same test left one entry.  Kernel selftests were not run.",
+    "summaryJa": "Linuxカーネルのmac802154サブシステムにおいて、アソシエーション要求の処理時に子ノードの検索キーが誤ったアドレスモードで構築される脆弱性があります。これにより、再送要求ごとに新しい子ノードが追加され、アソシエーションスロットが枯渇してサービス拒否（DoS）を引き起こす可能性があります。",
+    "category": "other",
+    "cvssScore": 7.1,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-16T16:19:30.303Z",
+    "lastModifiedAt": "2026-12-17T15:23:39.673Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146097",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146097",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: FCP: avoid leaking uninitialized heap memory in fcp_ioctl_cmd()\n\nfcp_ioctl_cmd() allocates the request/response buffer with kmalloc(). If\nuserspace invokes FCP_IOCTL_CMD with opcode == FCP_USB_REBOOT,\nreq_size == 0, and resp_size > 0 (up to 4096 bytes), fcp_usb() returns 0\nearly on -ESHUTDOWN or -EPROTO without writing resp_data, and\nfcp_ioctl_cmd() copies uninitialized heap memory back to userspace.\n\nAllocate the buffer with kzalloc() and zero resp_data on the early-return\npath in fcp_usb().\n\nFound by LLM-assisted static analysis and compile-tested on x86_64.",
+    "summaryJa": "LinuxカーネルのALSAサブシステムにおけるFCPドライバのfcp_ioctl_cmd()には、初期化されていないヒープメモリがユーザー空間に漏洩する脆弱性があります。特定の条件で早期リターンが発生した際にレスポンスバッファが適切に初期化されないことが原因です。kzalloc()を使用してバッファをゼロクリアすることでこの問題が修正されます。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-16T16:19:25.313Z",
+    "lastModifiedAt": "2026-12-16T16:19:25.313Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-146093",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146093",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure\n\nalloc_branch_attr() gets the branch attribute from\nmlx5e_clone_flow_attr_for_post_act(), which also allocates its\nparse_attr. When the branch action cannot be offloaded, the error path\nfrees the attribute but not its parse_attr, leaking it.\n\nThis happens, for example, when a police action's conform and exceed\nactions are both jumps: the exceed action fails with \"Cannot offload\nflows with nested jumps\".\n\nFree the parse_attr too.\n\nFound by LLM-assisted code inspection, while reviewing a fix for a\ndouble free on the same error path.\n\nReproduced on ConnectX-6 Dx in switchdev mode, with kmemleak, by\nfailing 50 times to offload such a filter on the uplink representor:\n\n  tc filter add dev $UPLINK ingress protocol ip flower skip_sw \\\n          dst_ip 192.0.2.2 action police rate 1mbit burst 20k \\\n          conform-exceed jump 1 / jump 1 action pass action drop\n\nWithout this patch, kmemleak reported 29 unreferenced 4096-byte\nobjects, all allocated by mlx5e_clone_flow_attr_for_post_act() from\nalloc_branch_attr(). With it, kmemleak reported none.",
+    "summaryJa": "Linuxカーネルのmlx5eドライバにおいて、TC（Traffic Control）の分岐属性割り当て失敗時のエラー処理に不備が存在します。分岐アクションのオフロードに失敗した際、parse_attrが解放されずにメモリリークを引き起こします。この問題を修正するため、エラーパスでparse_attrも適切に解放するように変更されました。",
+    "category": "other",
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-16T16:19:24.820Z",
+    "lastModifiedAt": "2026-12-16T16:19:24.820Z",
+    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-135413",
@@ -671,8 +671,8 @@
     "cvssScore": 5.9,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-15T22:19:40.553Z",
-    "lastModifiedAt": "2026-12-17T19:18:14.857Z",
-    "fetchedAt": "2026-12-18T01:04:01.027Z",
+    "lastModifiedAt": "2026-12-18T16:35:20.727Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -827,8 +827,8 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-11T22:18:25.660Z",
-    "lastModifiedAt": "2026-12-16T04:17:51.327Z",
-    "fetchedAt": "2026-12-17T01:58:04.768Z",
+    "lastModifiedAt": "2026-12-18T21:29:04.783Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -840,8 +840,8 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-11T22:18:25.530Z",
-    "lastModifiedAt": "2026-12-12T00:17:55.017Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "lastModifiedAt": "2026-12-18T21:29:04.783Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -853,8 +853,8 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-11T22:18:25.397Z",
-    "lastModifiedAt": "2026-12-15T14:18:23.343Z",
-    "fetchedAt": "2026-12-16T09:39:30.892Z",
+    "lastModifiedAt": "2026-12-18T21:29:04.783Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -866,8 +866,8 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-11T22:18:25.263Z",
-    "lastModifiedAt": "2026-12-15T14:18:23.230Z",
-    "fetchedAt": "2026-12-15T15:50:24.616Z",
+    "lastModifiedAt": "2026-12-18T21:29:04.783Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -918,8 +918,8 @@
     "cvssScore": 4.7,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-10T19:22:03.950Z",
-    "lastModifiedAt": "2026-12-11T19:18:22.553Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "lastModifiedAt": "2026-12-18T21:29:04.783Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -931,8 +931,8 @@
     "cvssScore": 8.4,
     "severity": "HIGH",
     "publishedAt": "2026-12-10T19:21:57.607Z",
-    "lastModifiedAt": "2026-12-15T20:21:33.617Z",
-    "fetchedAt": "2026-12-16T09:39:30.892Z",
+    "lastModifiedAt": "2026-12-18T21:39:00.563Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -944,8 +944,8 @@
     "cvssScore": 9.9,
     "severity": "CRITICAL",
     "publishedAt": "2026-12-10T19:21:56.280Z",
-    "lastModifiedAt": "2026-12-11T17:20:53.740Z",
-    "fetchedAt": "2026-12-12T11:34:22.593Z",
+    "lastModifiedAt": "2026-12-18T21:37:56.610Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -970,8 +970,8 @@
     "cvssScore": 8.8,
     "severity": "HIGH",
     "publishedAt": "2026-12-09T23:17:24.730Z",
-    "lastModifiedAt": "2026-12-10T19:22:06.103Z",
-    "fetchedAt": "2026-12-11T11:14:01.717Z",
+    "lastModifiedAt": "2026-12-18T21:27:13.310Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -996,8 +996,8 @@
     "cvssScore": 7.3,
     "severity": "HIGH",
     "publishedAt": "2026-12-09T20:26:10.020Z",
-    "lastModifiedAt": "2026-12-10T20:21:31.447Z",
-    "fetchedAt": "2026-12-11T11:14:01.717Z",
+    "lastModifiedAt": "2026-12-18T21:39:00.563Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -1321,8 +1321,8 @@
     "cvssScore": 5.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-07T20:18:11.607Z",
-    "lastModifiedAt": "2026-12-08T19:19:06.140Z",
-    "fetchedAt": "2026-12-10T10:02:22.338Z",
+    "lastModifiedAt": "2026-12-18T21:39:00.563Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -2056,15 +2056,15 @@
   {
     "id": "CVE-2026-141342",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-141342",
-    "descriptionEn": "HoloViz Lumen through 1.4.0 contains a remote code execution vulnerability that allows dashboard viewers or Lumen AI chat users to run Python code by submitting YAML parsed with yaml.Loader in lumen.config.load_yaml. Attackers can submit python/object/apply tags through the YAML editor on config.editable dashboards, view spec edits, or prompt-injected LLM output to execute code as the server process and steal data source credentials and LLM API keys.",
-    "summaryJa": "HoloViz Lumenの1.4.0までのバージョンには、yaml.Loaderを使用した安全でないYAMLパース処理に起因するリモートコード実行の脆弱性が存在します。攻撃者は編集可能なダッシュボード、ビューの仕様編集、またはプロンプトインジェクションされたLLMの出力を通じて細工したYAMLを送信することで、サーバー権限で任意のPythonコードを実行し、資格情報やAPIキーを窃取するおそれがあります。",
-    "category": "ai-library",
+    "descriptionEn": "HoloViz Lumen before 1.4.1 contains a remote code execution vulnerability that allows dashboard viewers or Lumen AI chat users to run Python code by submitting YAML parsed with yaml.Loader in lumen.config.load_yaml. Attackers can submit python/object/apply tags through the YAML editor on config.editable dashboards, view spec edits, or prompt-injected LLM output to execute code as the server process and steal data source credentials and LLM API keys.",
+    "summaryJa": null,
+    "category": null,
     "cvssScore": 8.8,
     "severity": "HIGH",
     "publishedAt": "2026-12-01T16:18:27.820Z",
-    "lastModifiedAt": "2026-12-04T16:38:28.523Z",
-    "fetchedAt": "2026-12-05T03:12:07.428Z",
-    "llmStatus": "ok"
+    "lastModifiedAt": "2026-12-18T16:17:59.420Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
+    "llmStatus": "pending"
   },
   {
     "id": "CVE-2026-140424",
@@ -2127,8 +2127,8 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-30T19:17:51.530Z",
-    "lastModifiedAt": "2026-12-03T18:17:17.930Z",
-    "fetchedAt": "2026-12-03T21:14:41.787Z",
+    "lastModifiedAt": "2026-12-18T23:23:48.647Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -2140,8 +2140,8 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-30T19:17:50.153Z",
-    "lastModifiedAt": "2026-11-30T19:17:50.153Z",
-    "fetchedAt": "2026-12-01T10:16:28.029Z",
+    "lastModifiedAt": "2026-12-18T23:23:48.647Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -2153,8 +2153,8 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-11-30T19:17:43.437Z",
-    "lastModifiedAt": "2026-11-30T19:17:43.437Z",
-    "fetchedAt": "2026-12-01T10:16:28.029Z",
+    "lastModifiedAt": "2026-12-18T23:23:48.647Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -3128,8 +3128,8 @@
     "cvssScore": 8.8,
     "severity": "HIGH",
     "publishedAt": "2026-11-20T19:18:44.467Z",
-    "lastModifiedAt": "2026-11-25T05:18:29.553Z",
-    "fetchedAt": "2026-11-26T03:49:58.361Z",
+    "lastModifiedAt": "2026-12-18T21:56:21.933Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -3557,8 +3557,8 @@
     "cvssScore": 7.5,
     "severity": "HIGH",
     "publishedAt": "2026-11-18T22:17:24.293Z",
-    "lastModifiedAt": "2026-11-23T22:23:24.863Z",
-    "fetchedAt": "2026-11-24T05:40:11.132Z",
+    "lastModifiedAt": "2026-12-18T21:39:00.563Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -3570,8 +3570,8 @@
     "cvssScore": 7.7,
     "severity": "HIGH",
     "publishedAt": "2026-11-18T20:19:11.687Z",
-    "lastModifiedAt": "2026-11-19T16:21:43.583Z",
-    "fetchedAt": "2026-11-20T02:44:05.622Z",
+    "lastModifiedAt": "2026-12-18T21:39:00.563Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
@@ -3635,8 +3635,8 @@
     "cvssScore": 8.2,
     "severity": "HIGH",
     "publishedAt": "2026-11-13T20:19:00.900Z",
-    "lastModifiedAt": "2026-11-16T16:17:54.623Z",
-    "fetchedAt": "2026-11-17T04:14:14.299Z",
+    "lastModifiedAt": "2026-12-18T21:39:00.563Z",
+    "fetchedAt": "2026-12-19T00:57:25.030Z",
     "llmStatus": "ok"
   },
   {
