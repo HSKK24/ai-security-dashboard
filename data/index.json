@@ -1,18 +1,8 @@
 {
-  "lastRunAt": "2026-12-25T02:00:15.345Z",
-  "totalCount": 1790,
+  "lastRunAt": "2026-12-26T01:56:21.845Z",
+  "totalCount": 1791,
   "latestModifiedCursor": "2026-12-24T19:18:16.420Z",
   "carryover": [
-    "CVE-2026-154783",
-    "CVE-2026-154782",
-    "CVE-2026-154781",
-    "CVE-2026-154780",
-    "CVE-2026-154779",
-    "CVE-2026-154778",
-    "CVE-2026-154777",
-    "CVE-2026-154717",
-    "CVE-2026-154716",
-    "CVE-2026-154715",
     "CVE-2026-154714",
     "CVE-2026-154713",
     "CVE-2026-154700",
@@ -34,6 +24,8 @@
     "CVE-2026-158532",
     "CVE-2026-158531",
     "CVE-2026-157695",
+    "CVE-2026-157434",
+    "CVE-2026-146287",
     "CVE-2026-146286",
     "CVE-2026-146285",
     "CVE-2026-30304",
@@ -72,8 +64,8 @@
     "CVE-2018-3824",
     "CVE-2018-3823",
     "CVE-2018-11262",
-    "CVE-2026-157434",
-    "CVE-2026-146287"
+    "CVE-2026-159632",
+    "CVE-2026-154786"
   ],
   "years": [
     "2026",
@@ -91,10 +83,10 @@
     "2011"
   ],
   "lastRunStats": {
-    "nvdFetched": 1858,
-    "keywordMatched": 43,
-    "llmEnriched": 10,
+    "nvdFetched": 579,
+    "keywordMatched": 2,
+    "llmEnriched": 1,
     "nvdFetchFailed": false
   },
-  "lastSuccessfulNvdFetchAt": "2026-12-25T02:00:15.345Z"
+  "lastSuccessfulNvdFetchAt": "2026-12-26T01:56:21.846Z"
 }
