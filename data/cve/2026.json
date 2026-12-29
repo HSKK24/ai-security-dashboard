@@ -1,159 +1,55 @@
 [
   {
-    "id": "CVE-2026-154692",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154692",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.12.0 and prior to version 0.13.5, the single-message update and message-event handlers authorize a continue-mode shared chat's owner to edit messages without checking the message author. The owner can change a collaborator's existing message while retaining the collaborator's displayed name. Whole-chat saves already preserve other members' messages. The issue is limited to chats the caller owns and is fixed in 0.13.5.",
-    "summaryJa": "Open WebUIの0.12.0から0.13.5未満のバージョンにおいて、共有チャットのオーナーがメッセージの作者を確認せずに他の参加者のメッセージを編集できる脆弱性が存在します。この問題により、オーナーは協力者の既存メッセージを書き換えつつ、表示名義を維持することが可能です。本脆弱性はバージョン0.13.5で修正されています。",
-    "category": "ai-service",
-    "cvssScore": 3.5,
-    "severity": "LOW",
-    "publishedAt": "2026-12-24T00:19:13.263Z",
-    "lastModifiedAt": "2026-12-24T00:19:13.263Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-154691",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154691",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.16 and prior to version 0.12.4, the chat Input Variables form assigns arbitrary prompt-variable properties to browser form inputs, allowing script execution in the Open WebUI origin. An unauthenticated attacker can target a signed-in user who opens a crafted chat link. Attacker-controlled shared prompts, model suggestions, and cloned shared-chat content can reach the same form when the victim opens or uses them. Script can read the user's session token and act with their privileges. This issue is fixed in 0.12.4.",
-    "summaryJa": "Open WebUIのチャット入力変数フォームにおける不適切なプロパティ割当により、クロスサイトスクリプティング（XSS）脆弱性が存在します。認証されていない攻撃者が細工したリンクや共有プロンプト等を用いて、ログイン中のユーザーのブラウザ上で任意のスクリプトを実行させることが可能です。結果として、セッション情報の窃取や権限の不正利用を引き起こす恐れがあります。",
-    "category": "ai-service",
-    "cvssScore": 8.1,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-24T00:19:13.093Z",
-    "lastModifiedAt": "2026-12-24T19:18:13.200Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-154690",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154690",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.41 and prior to version 0.12.0, Socket.IO channel subscriptions do not apply the administrator's current Channels permission. The handlers omit the feature check through 0.7.2; from 0.8.0 they use the configured default instead of the current setting. With Channels enabled, a user denied through the administrator's settings can still receive messages from channels and direct messages they otherwise have access to. On releases that check the default, that default must allow Channels. The subscription does not grant access to new channels or allow posting. The new-connection issue is fixed in 0.12.0.",
-    "summaryJa": "Open WebUIの特定のバージョンにおいて、Socket.IOのチャンネル購読時に管理者の権限設定が正しく適用されない脆弱性が存在します。これにより、管理者によってアクセスが拒否されたユーザーでも、既存のアクセス権を持つチャンネルやダイレクトメッセージからメッセージを受信する可能性があります。この問題はバージョン0.12.0で修正されています。",
-    "category": "ai-service",
-    "cvssScore": 4.3,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-24T00:19:12.920Z",
-    "lastModifiedAt": "2026-12-24T00:19:12.920Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-154676",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154676",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.7.0 and prior to version 0.12.2, channel message creation and editing store client-supplied metadata that the message and pinned-message views trust for webhook attribution. With Channels enabled, a channel member with write access can make their own messages appear to come from an existing webhook in that channel. The stored author remains the member, and the flaw does not grant the webhook's token or access to its messages. This issue is fixed in 0.12.2.",
-    "summaryJa": "Open WebUIのチャンネル機能において、メッセージ作成・編集時にクライアントから提供されたメタデータが十分に検証されない脆弱性が存在します。書き込み権限を持つチャンネルメンバーが、メッセージを指定のウェブフックからのものであるように偽装することが可能です。この問題はバージョン0.12.2で修正されています。",
-    "category": "ai-service",
-    "cvssScore": 4.3,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-24T00:19:12.707Z",
-    "lastModifiedAt": "2026-12-24T00:19:12.707Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-154675",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154675",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. In 0.6.16 through versions before 0.12.0 and in 0.12.5 through versions before 0.13.1, the live collaboration handler accepts non-note document IDs and cancels background tasks using the document ID without checking access to the corresponding chat. A caller who knows another user's chat ID can interrupt an in-progress reply but cannot read its content. No account is required through 0.8.10; the later affected versions require sign-in. Versions 0.12.0 through 0.12.4 are not affected. The regression is fixed in 0.13.1.",
-    "summaryJa": "Open WebUIのライブコラボレーション機能において、チャットIDへのアクセス権限を適切に検証せずにバックグラウンドタスクをキャンセルできる脆弱性が存在します。知られている他のユーザーのチャットIDを指定することで、進行中の応答を中断させることが可能です。この問題はバージョン0.13.1で修正されています。",
-    "category": "ai-service",
-    "cvssScore": 3.7,
-    "severity": "LOW",
-    "publishedAt": "2026-12-24T00:19:12.517Z",
-    "lastModifiedAt": "2026-12-24T19:18:13.050Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-154674",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154674",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.27 and prior to version 0.12.4, Verify Connection in the direct tool server form sends the signed-in user's session token to the configured external server even when the user selects No authentication. A user with permission to configure direct tool servers must enter the address and run the check; from 0.11.4, Direct Integrations must also be enabled. The receiving server can use the token to act with the user's Open WebUI permissions until it expires or is revoked. This issue is fixed in 0.12.4.",
-    "summaryJa": "Open WebUIの特定のバージョンにおいて、ダイレクトツールサーバー設定の接続検証機能に脆弱性が存在します。ユーザーが「認証なし」を選択した場合でも、サインイン中のユーザーのセッションセッションが設定された外部サーバーに送信されてしまいます。これにより、受信側のサーバーは有効期限が切れるか失効するまで、ユーザーの権限で動作する可能性があります。",
-    "category": "ai-service",
-    "cvssScore": 6.8,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-24T00:19:12.347Z",
-    "lastModifiedAt": "2026-12-24T00:19:12.347Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-154673",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154673",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.9.0 and prior to version 0.14.0, the calendar event-range handler expands user-defined recurring events synchronously on the request worker without a time bound. When Calendar is enabled, an authenticated user with Calendar permission can store an event whose recurrence stalls the worker, making the entire instance unresponsive in the default single-worker deployment. Loading a calendar view that includes the stored event can trigger the stall again. This issue is fixed in 0.14.0.",
-    "summaryJa": "Open WebUIの特定のバージョンにおけるカレンダー機能では、時間制限なしで繰り返しイベントを展開するため、同期処理によりワーカーがストールする脆弱性が存在します。認証されたユーザーが悪意あるイベントを作成することで、デフォルトの単一ワーカー環境においてアプリケーション全体が応答しなくなる可能性があります。この問題はバージョン0.14.0で修正されています。",
-    "category": "ai-service",
-    "cvssScore": 6.5,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-23T23:18:49.873Z",
-    "lastModifiedAt": "2026-12-23T23:18:49.873Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-154672",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154672",
-    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.8.11 and prior to version 0.13.4, the terminal proxy checks access to an Open Terminal connection but not to the named policy selected through an unscoped connection. With Tool Servers enabled, an authenticated user who can access a connection with no Policy ID to a Terminals orchestrator before 0.4.0 can run commands in their own workspace under a policy they were not granted and read that policy's environment values. This does not grant access to other users' workspaces. To fully remediate the issue, upgrade to Open WebUI 0.13.4 or later and Terminals 0.4.0 or later.",
-    "summaryJa": "Open WebUIのターミナルプロキシにおいて、認証済みユーザーがアクセス権のないポリシーを利用して自身のワークスペース内でコマンドを実行し、そのポリシーの環境変数を読み取ることが可能な脆弱性が存在します。この問題により、ユーザーは本来許可されていないポリシー配下の環境情報を取得できます。完全に修正するには、Open WebUIを0.13.4以降、Terminalsを0.4.0以降にアップグレードする必要があります。",
-    "category": "ai-service",
-    "cvssScore": 5.4,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-23T23:18:49.667Z",
-    "lastModifiedAt": "2026-12-24T19:18:12.893Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-158945",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-158945",
-    "descriptionEn": "9router before 0.4.30 contains an origin validation error in src/app/callback/page.js that sends OAuth code and state to window.opener via postMessage with a wildcard target origin. Attackers can open a provider authorization popup using 9router's public client_id and localhost callback, capture the victim's authorization code, and exchange it for an upstream LLM provider API token.",
-    "summaryJa": "9routerのsrc/app/callback/page.jsには、ワイルドカードターゲットオリジンを使用したpostMessageによりOAuthのコードと状態をwindow.openerへ送信してしまうオリジン検証エラーが存在します。攻撃者はこれを利用して被害者の認可コードを窃取し、アップストリームのLLMプロバイダーのAPIトークンと交換するおそれがあります。",
-    "category": "ai-service",
-    "cvssScore": 7.1,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-23T17:18:23.013Z",
-    "lastModifiedAt": "2026-12-23T17:18:23.180Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-158877",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-158877",
-    "descriptionEn": "Graphify before 0.9.70 contains a local file read vulnerability in _cpp_preprocess() that allows attackers to read victim files via crafted Fortran #include directives. Attackers can supply a repository with capital-F Fortran sources including absolute or ../ paths, inlining files like SSH keys into graph.json, reports, exports, and LLM context.",
-    "summaryJa": "Graphifyの0.9.70未満には、_cpp_preprocess()におけるローカルファイル読み取りの脆弱性が存在します。攻撃者は細工されたFortranの#includeディレクティブを使用することで、SSHキーなどの任意のファイルを読み取り、LLMコンテキストなどに混入させることが可能です。",
+    "id": "CVE-2026-160468",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160468",
+    "descriptionEn": "A flaw has been found in dgtlmoon changedetection.io up to 0.71.3. This impacts the function _html_text of the file changedetectionio/processors/restock_diff/plugins/llm_restock.py of the component LLM Restock Plugin. This manipulation causes inefficient regular expression complexity. The attack may be initiated remotely. Upgrading to version 0.71.4 will fix this issue. Patch name: cfc4dbb4cec6903f869b423ac7bcefdd4d4c1b03. It is recommended to upgrade the affected component.",
+    "summaryJa": "changedetection.ioのLLM Restockプラグインにある_html_text関数には、非効率な正規表現の複雑性に起因する脆弱性が存在します。攻撃者はリモートからこの脆弱性を悪用し、サービス運用妨害を引き起こす可能性があります。バージョン0.71.4にアップグレードすることで、この問題は解消されます。",
     "category": "ai-library",
-    "cvssScore": 5.5,
+    "cvssScore": 4.3,
     "severity": "MEDIUM",
-    "publishedAt": "2026-12-23T15:18:54.140Z",
-    "lastModifiedAt": "2026-12-23T17:18:18.773Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "publishedAt": "2026-12-28T01:18:34.857Z",
+    "lastModifiedAt": "2026-12-28T14:19:36.710Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-160584",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160584",
+    "descriptionEn": "ECC (ecc-universal) 1.9.0 before 2.2.2 contains an OS command injection vulnerability in scripts/hooks/mcp-health-check.js that allows attackers to run shell commands via unsanitized MCP server names. Attackers using prompt injection can trigger a failing MCP call whose server name contains shell metacharacters, which reconnectCommand() inserts into ECC_MCP_RECONNECT_COMMAND for spawnSync execution as the user.",
+    "summaryJa": "ECC (ecc-universal) の scripts/hooks/mcp-health-check.js には、サニタイズされていないMCPサーバー名を介してOSコマンドインジェクションを実行可能な脆弱性が存在します。攻撃者はプロンプトインジェクションを利用してシェル・メタ文字を含むMCPサーバー名で障害を引き起こし、任意のシェルコマンドを実行させることができます。",
+    "category": "prompt-injection",
+    "cvssScore": 7.5,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-27T14:19:52.240Z",
+    "lastModifiedAt": "2026-12-28T20:19:36.470Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-158532",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-158532",
     "descriptionEn": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.3. This affects an unknown part of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/editor/api_editor_v1.py of the component Editor API. This manipulation of the argument db_name causes missing authorization. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "eosphoros-ai DB-GPTの0.8.3までのバージョンにおけるEditor API（api_editor_v1.py）には、認証不備の脆弱性が存在します。db_name引数を操作することで、リモートから不正なアクセスが実行される可能性があります。この脆弱性はすでに公開されており、悪用される恐れがあります。",
+    "category": "ai-library",
     "cvssScore": 7.3,
     "severity": "HIGH",
     "publishedAt": "2026-12-23T12:18:18.627Z",
-    "lastModifiedAt": "2026-12-23T12:18:18.873Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "pending"
+    "lastModifiedAt": "2026-12-28T17:24:38.330Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-158531",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-158531",
     "descriptionEn": "A vulnerability has been found in eosphoros-ai DB-GPT up to 0.8.3. Affected by this vulnerability is the function db_connect_edit/db_connect_delete/db_connect_refresh/db_summary of the file packages/dbgpt-app/src/dbgpt_app/openapi/api_v1/api_v1.py of the component Datasource Management API. The manipulation of the argument db_name leads to missing authorization. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "eosphoros-ai DB-GPTのDatasource Management APIにおいて、db_name引数の処理に認可不備の脆弱性が存在します。db_connect_editやdb_connect_deleteなどの関数が影響を受け、リモートからの不正な操作が可能となります。",
+    "category": "ai-library",
     "cvssScore": 7.3,
     "severity": "HIGH",
     "publishedAt": "2026-12-23T11:18:06.973Z",
     "lastModifiedAt": "2026-12-23T19:18:23.493Z",
     "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-157695",
@@ -166,97 +62,84 @@
     "publishedAt": "2026-12-23T06:18:19.543Z",
     "lastModifiedAt": "2026-12-23T06:18:19.543Z",
     "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "pending"
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-157434",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-157434",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: libfc: Fix rport kref leak in fc_rport_enter_ready()\n\nfc_rport_enter_ready() takes a reference on the rport unconditionally, but\nonly queues event_work, whose handler drops that reference, when no event\nis pending. If rdata->event is already set, the && short-circuits past both\nqueue_work() and the compensating kref_put(), so the reference is leaked\nand the fc_rport_priv is never freed.\n\nThis is reachable from the wire: a PLOGI from a well-known address goes\nstraight to fc_rport_enter_ready(), and a second PLOGI for the same S_ID\nwhile RPORT_EV_READY is still pending enters it again. After the rport is\nlogged out, kmemleak reports:\n\n  unreferenced object 0xffff888... (size 512):\n  backtrace:\n    __kmalloc_noprof\n    fc_rport_create\n    fc_rport_recv_req\n    fc_lport_recv_els_req\n    fc_lport_recv\n    fcoe_receive_work\n\nCommit 823a65409c89 (\"scsi: libfc: Skip additional kref updating work\nevent\") fixed the same pattern in fc_rport_enter_delete(). Do the same\nhere: only take the reference when no event is pending, i.e. when the work\nis actually going to be queued.\n\nThe issue was found with an LLM-based bug-finding tool; the reproducer, fix\nand changelog were drafted with AI assistance (Claude), then reviewed and\ntested by the submitter.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのlibfcコンポーネントにおいて、fc_rport_enter_ready()関数内のkref参照カウント管理に不具合があり、イベントが保留中の場合に参照リークが発生する脆弱性が存在します。この問題により、特定のネットワーク入力（PLOGIなど）を繰り返し処理することでメモリリークを引き起こし、最終的にオブジェクトが解放されなくなる可能性があります。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-22T14:20:43.910Z",
     "lastModifiedAt": "2026-12-22T14:20:43.910Z",
     "fetchedAt": "2026-12-23T01:51:06.772Z",
-    "llmStatus": "failed"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146287",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146287",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: don't charge a shared page twice at accept()\n\naccept() of an MPTCP connection that has already received data can leak\none page of memory cgroup charge, and the leaked charges can get the\nserver OOM killed.\n\nAt accept(), __inet_accept() charges the MPTCP socket (msk) for the\nmemory that it holds, rounded up to whole pages, and\nmptcp_graft_subflows() does the same for each subflow. A page is\nuncharged only once, when the socket that holds it releases it, so\nrounding up each socket on its own is only correct while each page\nbelongs to one socket. But for each skb that the msk takes over from a\nsubflow, it borrows skb->truesize bytes from the pages that the subflow\nreserved, so the two can share a page:\n\n    reserved by the subflow      4096 bytes  1 page\n      now held by the msk         896 bytes  charged for 1 page\n      still held by the subflow  3200 bytes  charged for 1 page\n\nThe fix used here is to keep a running sum of what the msk and its\nsubflows hold, and to let the new mptcp_charge_subflow() charge each\nsubflow only for the pages that it adds to the rounded-up sum.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\nan MPTCP server in a memory cgroup, the first byte of the client\narriving before accept(). Without this patch, 4096 bytes stayed charged\nto the memory cgroup for each connection, after its end:\n\n  SNAP label=after-1000 rounds=1000 sockets_left_in_srv=0 [...] c_sock=4096000 [...]\n  SNAP label=after-5000 rounds=5000 sockets_left_in_srv=0 [...] c_sock=20480000 [...]\n\nWith a memory limit, the original version of this patch reported that\nthe server was killed by the OOM killer after about 14,400 connections.\n\n[ Shorter comment. Commit message: how the issue was found, and its\n  symptoms. ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのMPTCP実装において、accept()処理時に共有ページが二重に課金され、メモリリークやOOMキラーによるサーバー停止を引き起こす脆弱性が存在します。修正として、マスターソケットとサブフローの間でメモリ課金の重複を防ぐように調整が行われています。",
+    "category": "other",
     "cvssScore": 7.5,
     "severity": "HIGH",
     "publishedAt": "2026-12-22T14:19:35.057Z",
     "lastModifiedAt": "2026-12-23T06:18:11.433Z",
     "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146286",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146286",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: don't charge the backlog twice at accept()\n\naccept() can permanently overcharge the memory cgroup of an MPTCP\nserver, so the server can be OOM killed, if the new connection received\ndata while its MPTCP socket was locked.\n\nThe sockets of an MPTCP connection have no memory cgroup before\naccept(), which then charges the sk_forward_alloc and the sk_rmem_alloc\nof the MPTCP socket (msk) and of each subflow. mptcp_graft_subflows()\nalso charges msk->backlog_unaccounted: the truesize of the skbs that\n__mptcp_add_backlog() queued while the socket lock of the msk was held\nand their subflow had no memory cgroup. But the first charge already\ncovers each of these skbs that has not been freed, in the sk_rmem_alloc\nof its subflow or of the msk, so no later uncharge matches the extra\ncharge.\n\nThe fix used here is to remove msk->backlog_unaccounted, its charge in\nmptcp_graft_subflows() and the warning that tests it in\nmptcp_can_spool_backlog(). An RFC patch [1] removes the same lines, as\npart of another approach.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\non a kernel with the previous patch: 100,000 connections to an MPTCP\nserver in a memory cgroup. Without this patch, about 63 MB stayed\ncharged to this memory cgroup once all the connections were closed, and\nto its parent after its removal:\n\n  SNAP label=after-100000 rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 [...] c_sock=63295488 [...]\n  [...]\n  SNAP label=c-removed rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 c=removed [...] p_sock=63295488 [...]\n\nAnd about 12 MB with only 50 connections, each getting 20,000 one-byte\nsegments before accept(), new for TCP but with the same data sequence\nnumber, so the msk drops them as duplicates. Bare ACKs with RM_ADDR,\nsent at the same time, make the MPTCP worker take the socket lock, so\nthat some of these segments go through the backlog:\n\n  SNAP label=after-50 rounds=50 sockets_left_in_srv=0 tcp_mem_pages=256 [...] c_sock=12881920 [...]\n\n[ No comment change: the commit message explains why the backlog is\n  covered. Commit message: refer to the RFC [1] removing the same lines\n  + how the issue was found, and its symptoms. ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのMPTCP実装において、accept()処理時にメモリcgroupのバックログが二重に課金される脆弱性が存在します。これにより、メモリが解放されずにサーバーがOOMキルされる可能性があります。この問題はバックログの未課金管理部分を削除することで修正されます。",
+    "category": "other",
     "cvssScore": 7.5,
     "severity": "HIGH",
     "publishedAt": "2026-12-22T14:19:34.947Z",
     "lastModifiedAt": "2026-12-23T06:18:11.240Z",
     "fetchedAt": "2026-12-24T02:01:35.385Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-146285",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146285",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: reclaim forward memory after coalescing skbs\n\nIf MPTCP sockets receive many small segments whose data stays queued,\nTCP can stall on the whole host, and an MPTCP server can be OOM killed\nin its memory cgroup, although almost no memory is in use.\n\nWhen the MPTCP socket (msk) takes over an skb from a subflow,\nmptcp_borrow_fwdmem() adds skb->truesize to the sk_forward_alloc of the\nmsk, and the subflow reserves new memory for the next skb. Both\nsk_forward_alloc and sk_rmem_alloc count against tcp_mem and the memory\ncgroup, but only sk_rmem_alloc has a limit, sk_rcvbuf, so what queueing\nthe skb does not move to sk_rmem_alloc has to be released. But\nmptcp_try_coalesce() moves only the increase in truesize of the skb that\nreceives the data, and skb_condense() in mptcp_data_queue_ofo() can\nlower skb->truesize, so the rest piles up in sk_forward_alloc.\n\nThe fix used here is to return every whole page of sk_forward_alloc with\nsk_mem_reclaim(), in mptcp_try_coalesce() once the merged skb is freed,\nand in mptcp_data_queue_ofo() once the skb is queued.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\na remote peer sends 33000 segments of one byte after a hole in the data\nsequence, which are merged in the out-of-order queue. Without this\npatch, the memory forward-allocated by the MPTCP socket -- msk_f -- grew\nwith each merged segment, above 29 MB, versus 3200 bytes with it:\n\n  SNAP label=stage1-1-connections tcp_mem_pages=7168 [...] msk_f=29445248 [...]\n  [...] OFOQueue=33000 OFOMerge=32862 [...]\n\nWith more connections, the original version of this patch reported that\nthe TCP memory went above tcp_mem[2], stalling the other TCP\nconnections, or that the memory cgroup went above its limit.\n\n[ Shorter comment. Commit message: the rest of the borrowed amount has\n  to be released + how the issue was found, and its symptoms. ]",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのMPTCPにおいて、SKBの結合時や順序外キューへの追加時にforward memoryが適切に解放されない問題が存在する。この脆弱性により、小さなセグメントを多数受信した際にメモリが過剰に消費され、ホスト全体のTCP停止やメモリcgroupによるOOMキルを引き起こす可能性がある。",
+    "category": "other",
     "cvssScore": 7.5,
     "severity": "HIGH",
     "publishedAt": "2026-12-22T14:19:34.820Z",
     "lastModifiedAt": "2026-12-23T06:18:11.060Z",
     "fetchedAt": "2026-12-24T02:01:35.385Z",
-    "llmStatus": "pending"
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-30304",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-30304",
     "descriptionEn": "In its design for automatic terminal command execution, AI Code offers two options: Execute safe commands and execute all commands. The description for the former states that commands determined by the model to be safe will be automatically executed, whereas if the model judges a command to be potentially destructive, it still requires user approval. However, this design is highly susceptible to prompt injection attacks. An attacker can employ a generic template to wrap any malicious command and mislead the model into misclassifying it as a 'safe' command, thereby bypassing the user approval requirement and resulting in arbitrary command execution.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "AI Codeの自動端末コマンド実行機能において、プロンプトインジェクション脆弱性が存在します。攻撃者は悪意あるコマンドを安全なコマンドと誤認させ、モデルを誘導してユーザ承認をバイパスし、任意のコマンドを実行させることができます。",
+    "category": "prompt-injection",
     "cvssScore": 9.6,
     "severity": "CRITICAL",
     "publishedAt": "2026-03-27T15:16:53.263Z",
     "lastModifiedAt": "2026-11-11T19:10:00.360Z",
     "fetchedAt": "2026-11-12T02:34:49.398Z",
-    "llmStatus": "failed"
+    "llmStatus": "ok"
   },
   {
-    "id": "CVE-2026-160468",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160468",
-    "descriptionEn": "A flaw has been found in dgtlmoon changedetection.io up to 0.71.3. This impacts the function _html_text of the file changedetectionio/processors/restock_diff/plugins/llm_restock.py of the component LLM Restock Plugin. This manipulation causes inefficient regular expression complexity. The attack may be initiated remotely. Upgrading to version 0.71.4 will fix this issue. Patch name: cfc4dbb4cec6903f869b423ac7bcefdd4d4c1b03. It is recommended to upgrade the affected component.",
+    "id": "CVE-2026-160849",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160849",
+    "descriptionEn": "browser-use through 1.0.12 contains an allowlist bypass vulnerability in the wildcard host matching of allowed_domains and prohibited_domains, where fnmatch-based patterns let * cross domain-label boundaries. Attackers who steer agent navigation via prompt injection, links, or redirects can reach attacker-controlled hosts like good.com.evil.com that the allowlist accepts.",
     "summaryJa": null,
     "category": null,
     "cvssScore": 4.3,
     "severity": "MEDIUM",
-    "publishedAt": "2026-12-28T01:18:34.857Z",
-    "lastModifiedAt": "2026-12-28T01:18:35.137Z",
-    "fetchedAt": "2026-12-28T01:46:56.581Z",
-    "llmStatus": "pending"
-  },
-  {
-    "id": "CVE-2026-160584",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160584",
-    "descriptionEn": "ECC (ecc-universal) 1.10.0 before 2.2.2 contains an OS command injection vulnerability in scripts/hooks/mcp-health-check.js that allows attackers to run shell commands via unsanitized MCP server names. Attackers using prompt injection can trigger a failing MCP call whose server name contains shell metacharacters, which reconnectCommand() inserts into ECC_MCP_RECONNECT_COMMAND for spawnSync execution as the user.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": 7.5,
-    "severity": "HIGH",
-    "publishedAt": "2026-12-27T14:19:52.240Z",
-    "lastModifiedAt": "2026-12-27T14:19:52.240Z",
-    "fetchedAt": "2026-12-28T01:46:56.581Z",
+    "publishedAt": "2026-12-28T16:19:55.190Z",
+    "lastModifiedAt": "2026-12-28T21:18:22.343Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "pending"
   },
   {
@@ -268,8 +151,8 @@
     "cvssScore": 7.4,
     "severity": "HIGH",
     "publishedAt": "2026-12-25T03:18:13.103Z",
-    "lastModifiedAt": "2026-12-25T03:18:13.103Z",
-    "fetchedAt": "2026-12-28T01:46:56.581Z",
+    "lastModifiedAt": "2026-12-28T17:25:01.110Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -281,8 +164,8 @@
     "cvssScore": 4.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:06.600Z",
-    "lastModifiedAt": "2026-12-24T01:18:06.600Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T17:24:33.643Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -307,8 +190,8 @@
     "cvssScore": 4.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:06.270Z",
-    "lastModifiedAt": "2026-12-24T01:18:06.270Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T17:24:33.477Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -320,8 +203,8 @@
     "cvssScore": 4.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:06.100Z",
-    "lastModifiedAt": "2026-12-24T01:18:06.100Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T15:18:14.107Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -346,8 +229,8 @@
     "cvssScore": 6.5,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:05.763Z",
-    "lastModifiedAt": "2026-12-24T01:18:05.763Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T17:24:33.293Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -359,8 +242,8 @@
     "cvssScore": 4.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:05.603Z",
-    "lastModifiedAt": "2026-12-24T01:18:05.603Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T15:18:13.950Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -385,8 +268,8 @@
     "cvssScore": 9.6,
     "severity": "CRITICAL",
     "publishedAt": "2026-12-24T01:18:05.280Z",
-    "lastModifiedAt": "2026-12-24T01:18:05.280Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T17:24:33.130Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -398,8 +281,8 @@
     "cvssScore": 7.6,
     "severity": "HIGH",
     "publishedAt": "2026-12-24T01:18:05.113Z",
-    "lastModifiedAt": "2026-12-24T01:18:05.113Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:17.960Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -424,8 +307,8 @@
     "cvssScore": 5.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:04.760Z",
-    "lastModifiedAt": "2026-12-24T01:18:04.760Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T17:24:32.970Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -437,8 +320,8 @@
     "cvssScore": 4.2,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:04.597Z",
-    "lastModifiedAt": "2026-12-24T01:18:04.597Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:17.757Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -463,8 +346,8 @@
     "cvssScore": 6.5,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T01:18:04.263Z",
-    "lastModifiedAt": "2026-12-24T01:18:04.263Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:17.590Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -489,8 +372,8 @@
     "cvssScore": 4.8,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:15.317Z",
-    "lastModifiedAt": "2026-12-24T00:19:15.317Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:17.427Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -502,8 +385,8 @@
     "cvssScore": 4.2,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:15.147Z",
-    "lastModifiedAt": "2026-12-24T00:19:15.147Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T15:18:13.767Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -528,8 +411,8 @@
     "cvssScore": 4.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:14.810Z",
-    "lastModifiedAt": "2026-12-24T00:19:14.810Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:17.267Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -541,8 +424,8 @@
     "cvssScore": 6.5,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:14.633Z",
-    "lastModifiedAt": "2026-12-24T00:19:14.633Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:17.087Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -567,8 +450,8 @@
     "cvssScore": 5.4,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:14.300Z",
-    "lastModifiedAt": "2026-12-24T00:19:14.300Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T17:24:32.807Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -580,8 +463,8 @@
     "cvssScore": 6.5,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:14.130Z",
-    "lastModifiedAt": "2026-12-24T00:19:14.130Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:16.787Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -606,8 +489,8 @@
     "cvssScore": 3.1,
     "severity": "LOW",
     "publishedAt": "2026-12-24T00:19:13.793Z",
-    "lastModifiedAt": "2026-12-24T00:19:13.793Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T17:24:32.647Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -619,8 +502,8 @@
     "cvssScore": 4.2,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:13.613Z",
-    "lastModifiedAt": "2026-12-24T00:19:13.613Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "lastModifiedAt": "2026-12-28T16:19:16.580Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
@@ -633,6 +516,136 @@
     "severity": "MEDIUM",
     "publishedAt": "2026-12-24T00:19:13.437Z",
     "lastModifiedAt": "2026-12-24T19:18:13.360Z",
+    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154692",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154692",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.12.0 and prior to version 0.13.5, the single-message update and message-event handlers authorize a continue-mode shared chat's owner to edit messages without checking the message author. The owner can change a collaborator's existing message while retaining the collaborator's displayed name. Whole-chat saves already preserve other members' messages. The issue is limited to chats the caller owns and is fixed in 0.13.5.",
+    "summaryJa": "Open WebUIの0.12.0から0.13.5未満のバージョンにおいて、共有チャットのオーナーがメッセージの作者を確認せずに他の参加者のメッセージを編集できる脆弱性が存在します。この問題により、オーナーは協力者の既存メッセージを書き換えつつ、表示名義を維持することが可能です。本脆弱性はバージョン0.13.5で修正されています。",
+    "category": "ai-service",
+    "cvssScore": 3.5,
+    "severity": "LOW",
+    "publishedAt": "2026-12-24T00:19:13.263Z",
+    "lastModifiedAt": "2026-12-28T17:24:32.487Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154691",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154691",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.16 and prior to version 0.12.4, the chat Input Variables form assigns arbitrary prompt-variable properties to browser form inputs, allowing script execution in the Open WebUI origin. An unauthenticated attacker can target a signed-in user who opens a crafted chat link. Attacker-controlled shared prompts, model suggestions, and cloned shared-chat content can reach the same form when the victim opens or uses them. Script can read the user's session token and act with their privileges. This issue is fixed in 0.12.4.",
+    "summaryJa": "Open WebUIのチャット入力変数フォームにおける不適切なプロパティ割当により、クロスサイトスクリプティング（XSS）脆弱性が存在します。認証されていない攻撃者が細工したリンクや共有プロンプト等を用いて、ログイン中のユーザーのブラウザ上で任意のスクリプトを実行させることが可能です。結果として、セッション情報の窃取や権限の不正利用を引き起こす恐れがあります。",
+    "category": "ai-service",
+    "cvssScore": 8.1,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-24T00:19:13.093Z",
+    "lastModifiedAt": "2026-12-24T19:18:13.200Z",
+    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154690",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154690",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.41 and prior to version 0.12.0, Socket.IO channel subscriptions do not apply the administrator's current Channels permission. The handlers omit the feature check through 0.7.2; from 0.8.0 they use the configured default instead of the current setting. With Channels enabled, a user denied through the administrator's settings can still receive messages from channels and direct messages they otherwise have access to. On releases that check the default, that default must allow Channels. The subscription does not grant access to new channels or allow posting. The new-connection issue is fixed in 0.12.0.",
+    "summaryJa": "Open WebUIの特定のバージョンにおいて、Socket.IOのチャンネル購読時に管理者の権限設定が正しく適用されない脆弱性が存在します。これにより、管理者によってアクセスが拒否されたユーザーでも、既存のアクセス権を持つチャンネルやダイレクトメッセージからメッセージを受信する可能性があります。この問題はバージョン0.12.0で修正されています。",
+    "category": "ai-service",
+    "cvssScore": 4.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-24T00:19:12.920Z",
+    "lastModifiedAt": "2026-12-28T17:24:32.323Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154676",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154676",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.7.0 and prior to version 0.12.2, channel message creation and editing store client-supplied metadata that the message and pinned-message views trust for webhook attribution. With Channels enabled, a channel member with write access can make their own messages appear to come from an existing webhook in that channel. The stored author remains the member, and the flaw does not grant the webhook's token or access to its messages. This issue is fixed in 0.12.2.",
+    "summaryJa": "Open WebUIのチャンネル機能において、メッセージ作成・編集時にクライアントから提供されたメタデータが十分に検証されない脆弱性が存在します。書き込み権限を持つチャンネルメンバーが、メッセージを指定のウェブフックからのものであるように偽装することが可能です。この問題はバージョン0.12.2で修正されています。",
+    "category": "ai-service",
+    "cvssScore": 4.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-24T00:19:12.707Z",
+    "lastModifiedAt": "2026-12-28T16:19:16.413Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154675",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154675",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. In 0.6.16 through versions before 0.12.0 and in 0.12.5 through versions before 0.13.1, the live collaboration handler accepts non-note document IDs and cancels background tasks using the document ID without checking access to the corresponding chat. A caller who knows another user's chat ID can interrupt an in-progress reply but cannot read its content. No account is required through 0.8.10; the later affected versions require sign-in. Versions 0.12.0 through 0.12.4 are not affected. The regression is fixed in 0.13.1.",
+    "summaryJa": "Open WebUIのライブコラボレーション機能において、チャットIDへのアクセス権限を適切に検証せずにバックグラウンドタスクをキャンセルできる脆弱性が存在します。知られている他のユーザーのチャットIDを指定することで、進行中の応答を中断させることが可能です。この問題はバージョン0.13.1で修正されています。",
+    "category": "ai-service",
+    "cvssScore": 3.7,
+    "severity": "LOW",
+    "publishedAt": "2026-12-24T00:19:12.517Z",
+    "lastModifiedAt": "2026-12-24T19:18:13.050Z",
+    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154674",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154674",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.27 and prior to version 0.12.4, Verify Connection in the direct tool server form sends the signed-in user's session token to the configured external server even when the user selects No authentication. A user with permission to configure direct tool servers must enter the address and run the check; from 0.11.4, Direct Integrations must also be enabled. The receiving server can use the token to act with the user's Open WebUI permissions until it expires or is revoked. This issue is fixed in 0.12.4.",
+    "summaryJa": "Open WebUIの特定のバージョンにおいて、ダイレクトツールサーバー設定の接続検証機能に脆弱性が存在します。ユーザーが「認証なし」を選択した場合でも、サインイン中のユーザーのセッションセッションが設定された外部サーバーに送信されてしまいます。これにより、受信側のサーバーは有効期限が切れるか失効するまで、ユーザーの権限で動作する可能性があります。",
+    "category": "ai-service",
+    "cvssScore": 6.8,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-24T00:19:12.347Z",
+    "lastModifiedAt": "2026-12-28T17:24:32.160Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154673",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154673",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.9.0 and prior to version 0.14.0, the calendar event-range handler expands user-defined recurring events synchronously on the request worker without a time bound. When Calendar is enabled, an authenticated user with Calendar permission can store an event whose recurrence stalls the worker, making the entire instance unresponsive in the default single-worker deployment. Loading a calendar view that includes the stored event can trigger the stall again. This issue is fixed in 0.14.0.",
+    "summaryJa": "Open WebUIの特定のバージョンにおけるカレンダー機能では、時間制限なしで繰り返しイベントを展開するため、同期処理によりワーカーがストールする脆弱性が存在します。認証されたユーザーが悪意あるイベントを作成することで、デフォルトの単一ワーカー環境においてアプリケーション全体が応答しなくなる可能性があります。この問題はバージョン0.14.0で修正されています。",
+    "category": "ai-service",
+    "cvssScore": 6.5,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-23T23:18:49.873Z",
+    "lastModifiedAt": "2026-12-28T15:18:13.537Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-154672",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-154672",
+    "descriptionEn": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.8.11 and prior to version 0.13.4, the terminal proxy checks access to an Open Terminal connection but not to the named policy selected through an unscoped connection. With Tool Servers enabled, an authenticated user who can access a connection with no Policy ID to a Terminals orchestrator before 0.4.0 can run commands in their own workspace under a policy they were not granted and read that policy's environment values. This does not grant access to other users' workspaces. To fully remediate the issue, upgrade to Open WebUI 0.13.4 or later and Terminals 0.4.0 or later.",
+    "summaryJa": "Open WebUIのターミナルプロキシにおいて、認証済みユーザーがアクセス権のないポリシーを利用して自身のワークスペース内でコマンドを実行し、そのポリシーの環境変数を読み取ることが可能な脆弱性が存在します。この問題により、ユーザーは本来許可されていないポリシー配下の環境情報を取得できます。完全に修正するには、Open WebUIを0.13.4以降、Terminalsを0.4.0以降にアップグレードする必要があります。",
+    "category": "ai-service",
+    "cvssScore": 5.4,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-23T23:18:49.667Z",
+    "lastModifiedAt": "2026-12-24T19:18:12.893Z",
+    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-158945",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-158945",
+    "descriptionEn": "9router before 0.4.30 contains an origin validation error in src/app/callback/page.js that sends OAuth code and state to window.opener via postMessage with a wildcard target origin. Attackers can open a provider authorization popup using 9router's public client_id and localhost callback, capture the victim's authorization code, and exchange it for an upstream LLM provider API token.",
+    "summaryJa": "9routerのsrc/app/callback/page.jsには、ワイルドカードターゲットオリジンを使用したpostMessageによりOAuthのコードと状態をwindow.openerへ送信してしまうオリジン検証エラーが存在します。攻撃者はこれを利用して被害者の認可コードを窃取し、アップストリームのLLMプロバイダーのAPIトークンと交換するおそれがあります。",
+    "category": "ai-service",
+    "cvssScore": 7.1,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-23T17:18:23.013Z",
+    "lastModifiedAt": "2026-12-28T16:19:32.313Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
+    "llmStatus": "ok"
+  },
+  {
+    "id": "CVE-2026-158877",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-158877",
+    "descriptionEn": "Graphify before 0.9.70 contains a local file read vulnerability in _cpp_preprocess() that allows attackers to read victim files via crafted Fortran #include directives. Attackers can supply a repository with capital-F Fortran sources including absolute or ../ paths, inlining files like SSH keys into graph.json, reports, exports, and LLM context.",
+    "summaryJa": "Graphifyの0.9.70未満には、_cpp_preprocess()におけるローカルファイル読み取りの脆弱性が存在します。攻撃者は細工されたFortranの#includeディレクティブを使用することで、SSHキーなどの任意のファイルを読み取り、LLMコンテキストなどに混入させることが可能です。",
+    "category": "ai-library",
+    "cvssScore": 5.5,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-23T15:18:54.140Z",
+    "lastModifiedAt": "2026-12-23T17:18:18.773Z",
     "fetchedAt": "2026-12-25T01:58:25.775Z",
     "llmStatus": "ok"
   },
@@ -3505,8 +3518,8 @@
     "cvssScore": 9.6,
     "severity": "CRITICAL",
     "publishedAt": "2026-11-23T22:19:30.710Z",
-    "lastModifiedAt": "2026-12-10T16:17:30.907Z",
-    "fetchedAt": "2026-12-11T11:14:01.717Z",
+    "lastModifiedAt": "2026-12-28T17:20:37.830Z",
+    "fetchedAt": "2026-12-29T04:03:42.653Z",
     "llmStatus": "ok"
   },
   {
