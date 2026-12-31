@@ -1,68 +1,55 @@
 [
   {
-    "id": "CVE-2026-160849",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160849",
-    "descriptionEn": "browser-use through 1.0.12 contains an allowlist bypass vulnerability in the wildcard host matching of allowed_domains and prohibited_domains, where fnmatch-based patterns let * cross domain-label boundaries. Attackers who steer agent navigation via prompt injection, links, or redirects can reach attacker-controlled hosts like good.com.evil.com that the allowlist accepts.",
-    "summaryJa": "browser-useの1.0.12までのバージョンにおいて、allowed_domainsおよびprohibited_domainsのワイルドカードホストマッチングに許可リストバイパスの脆弱性が存在します。fnmatchベースのパターンにより、攻撃者はプロンプトインジェクションなどを通じて意図しない外部ドメインへのアクセス誘導が可能となります。",
-    "category": "ai-library",
-    "cvssScore": 4.3,
-    "severity": "MEDIUM",
-    "publishedAt": "2026-12-28T16:19:55.190Z",
-    "lastModifiedAt": "2026-12-28T21:18:22.343Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "ok"
-  },
-  {
     "id": "CVE-2026-162060",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162060",
     "descriptionEn": "xiaoju-survey through 1.3.4 contains a missing authentication vulnerability in AIGenerateController.callDeepseek() that allows unauthenticated attackers to access POST /api/ai-generate/call-deepseek without the Authentication guard. Attackers can send arbitrary prompts that the server forwards to the configured AI model API using the operator's AImodel_API_KEY, consuming paid quota and receiving streamed responses.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "xiaoju-surveyのAIGenerateController.callDeepseek()には認証不備の脆弱性が存在します。認証されていない攻撃者がAPIに任意のプロンプトを送信することで、運営者のAIモデルAPIキーが不正利用され、有料のクォータ消費や応答の窃取を引き起こす可能性があります。",
+    "category": "ai-service",
     "cvssScore": 5.3,
     "severity": "MEDIUM",
     "publishedAt": "2026-12-29T19:25:52.330Z",
-    "lastModifiedAt": "2026-12-29T19:25:52.330Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "lastModifiedAt": "2026-12-30T19:18:31.000Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-161749",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-161749",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: clamp RTT samples in tcp_rtt_estimator()\n\ntcp_rtt_estimator() keeps its state in u32 fields, in microseconds.\nsrtt_us holds 8 times the smoothed RTT, so it wraps at an RTT of\n536.9 s. Samples can be larger than that:\n\n- For an ACK of retransmitted data, the sample is the timestamp clock\n  minus TSecr, and tcp_rtt_tsopt_us() accepts a sample of up to 2,147 s.\n\n- For a SACK of a segment that was never retransmitted, the sample is\n  the age of that segment.\n\nSamples from TSecr could wrap these fields when they still held jiffies.\nThe age of a segment can wrap them since commit 740b0f1841f6 (\"tcp:\nswitch rtt estimations to usec resolution\"), which took the wrap of the\nsmoothed RTT from 2^29 jiffies to 2^29 us.\n\nThe fix used here is to clamp each sample to 120 s, the largest possible\nRTO, in tcp_rtt_estimator(), where the samples of all sources meet.\n\nThe smoothed RTT now saturates at 120 s. A path with a larger real RTT\nsees that in TCP_INFO, in the pacing rate and in the metrics cache. BPF\nprograms on the RTT callback get the clamped sample too.\n\nFound by code inspection (Eric Dumazet), and confirmed with LLM\ngenerated reproducers on an unmodified kernel. Fixed by LLM, and\ntested with the reproducers and existing kernel selftests.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのtcp_rtt_estimator()において、RTT（往復時間）サンプルが適切にクランプされない脆弱性が存在します。非常に大きなRTTサンプルが処理された場合に内部のu32フィールドがラップアラウンドを引き起こす問題があり、各サンプルを最大120秒に制限することで修正されました。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-29T16:20:21.213Z",
     "lastModifiedAt": "2026-12-29T16:20:21.213Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-161716",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-161716",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference\n\nrfcomm_sock_getsockopt_old() checks rfcomm_pi(sk)->dlc->session and then\ndereferences dlc->session->sock->sk while holding only lock_sock(sk).\nrfcomm_dlc_unlink() clears d->session and rfcomm_session_del() frees the\nsession under rfcomm_mutex without taking the socket lock, leaving a\ncheck-then-dereference race against concurrent session teardown.\n\nCommit 46f8ffd0a1f1 (\"Bluetooth: RFCOMM: fix NULL dereference of\ndlc->session in RFCOMM_CONNINFO\") added the NULL check for the\npost-disconnect case on deferred-setup sockets, but did not serialize\nthe dereference against concurrent unlink and kfree().\n\nAdd rfcomm_dlc_get_conninfo() to read the underlying L2CAP connection\nfields under rfcomm_lock(). Hold a reference on the DLC and drop the\nsocket lock around the helper call to preserve the established\nrfcomm_mutex -> lock_sock(sk) lock ordering used by krfcommd.\n\nFound with an LLM-assisted code review tool and verified by inspection on\nv7.4-rc4 (b6a9fa34ce4). Build-tested only; no runtime reproducer was\nconstructed for the narrow disconnect race window.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "LinuxカーネルのBluetooth RFCOMMコンポーネントにおいて、ソケットオプション取得処理とセッション解放処理の間で競合が発生し、NULLポインタ参照を引き起こす脆弱性です。rfcomm_sock_getsockopt_old()関数内でのdlc->sessionの参照処理が適切に同期されていなかったため発生します。修正として、rfcomm_lock()を用いてL2CAP接続フィールドの読み込みを直列化し、安全性を確保しています。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-29T16:20:17.100Z",
     "lastModifiedAt": "2026-12-29T16:20:17.100Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-161559",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-161559",
     "descriptionEn": "godot-mcp through 0.1.1 contains an unsafe reflection vulnerability in godot_operations.gd that allows attackers to execute code by passing unsanitized nodeType and rootNodeType arguments to instantiate_class(). Attackers who plant a GDScript file in a loadable location and use prompt injection against the calling AI agent can trigger load() and new(), running _init() code with the server user's permissions.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "godot-mcpの0.1.1までのバージョンには、インスタンス化処理における安全でないリフレクションの脆弱性が存在します。攻撃者はプロンプトインジェクションと細工したGDScriptファイルを組み合わせることで、任意のコードを実行し、サーバーの権限で任意のロジックを実行する恐れがあります。",
+    "category": "ai-service",
     "cvssScore": 7,
     "severity": "HIGH",
     "publishedAt": "2026-12-29T12:19:27.810Z",
     "lastModifiedAt": "2026-12-29T17:19:36.497Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-157842",
@@ -74,47 +61,47 @@
     "severity": null,
     "publishedAt": "2026-12-29T12:19:22.883Z",
     "lastModifiedAt": "2026-12-29T12:19:22.883Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-157840",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-157840",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: ignore ICMP errors for IPv6 sockets that never send IPv4\n\ntcp_v4_err() and udp_err() look up the socket that sent the quoted\npacket by its IPv4 address fields, and can find an IPv6 socket that\nnever sends IPv4. Such a socket holds the LOOPBACK4_IPV6 placeholder\n(127.0.0.6) in those fields, which a remote sender can write in the\nquoted header, and a UDP socket bound to :: is found by port alone.\n\nThe IPv4 handler then acts on the IPv6 socket. A Fragmentation Needed\ncaches an IPv4 route in it, which the next IPv6 transmit reads as an\nrt6_info, 32 bytes past the end of the rtable:\n\n  BUG: KASAN: slab-out-of-bounds in ip6_xmit+0x141/0x1020\n  Read of size 8 at addr ff110000110c19d0 by task v4mapped_rtable/239\n\nA destination unreachable aborts a pending IPv6 handshake, and\nipv4_sk_update_pmtu() reads a cached rt6_info as an rtable.\n\nThis is remotely reachable in at least three ways. A TCP child that\ncookie_v6_check() creates from an ACK with a v4-mapped source address is\nhashed by the placeholder (2^29 guesses for the cookie). An ordinary IPv6\nconnection is found the same way if its hash equals the hash of the\nplaceholder tuple (2^32 attempts, as long as nothing leaks the keys).\nThe third way is an L2TP tunnel socket over UDP/IPv6 bound to ::, which\nis found by port alone.\n\nFix this where the handlers act on the socket:\n- tcp_v4_err() ignores the error if the socket sends IPv6: its\n  icsk_af_ops build an IPv6 header, or it is a request made from an\n  IPv6 SYN. The address alone is not enough, as an IPv6 connection can\n  have a v4-mapped local address.\n- udp_err() and __udp4_lib_err_encap() ignore an IPv6 socket whose\n  local address is neither :: nor v4-mapped, and ipv4_sk_update_pmtu()\n  leaves a cached route of another family alone. The latter covers an\n  unconnected kernel L2TP socket bound to ::, which sends IPv6.\n\nAlso, make mptcpv6_handle_mapped() and mptcp_subflow_tcp_fallback() use\nWRITE_ONCE() so this can't introduce a data race with tcp_v4_err(),\nwhich now reads icsk_af_ops even while the user owns the socket.\n\nTested on v7.4-rc7 and on stable 7.3, 6.18, 6.12, 6.6 and 6.1 with KASAN.\nWithout the patch, a forged ICMPv4 error triggers the report above\nthrough each of the three routes; with it, none do. v4-mapped sockets\nand dual-stack sockets that send IPv4 still get their ICMP errors.\n\nI found the second and third remote routes during an LLM-based variant\nanalysis of netdev patches that had KASAN reports. Hyunwoo Kim found the\nfirst route.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": null,
-    "severity": null,
+    "summaryJa": "LinuxカーネルのIPv4エラー処理（tcp_v4_errおよびudp_err等）において、IPv4を送信しないIPv6ソケットが誤って検索・ヒットしてしまう脆弱性が存在します。リモートから細工されたICMPエラーやパケットを送信されることで、境界外読み取りやIPv6ハンドシェイクの中断を引き起こすおそれがあります。対策として、ハンドラ側でソケットが実際にIPv6を使用しているかを確認し、不適切なエラー処理を無視するように修正されています。",
+    "category": "other",
+    "cvssScore": 9.8,
+    "severity": "CRITICAL",
     "publishedAt": "2026-12-29T12:19:22.647Z",
-    "lastModifiedAt": "2026-12-29T22:19:30.430Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "lastModifiedAt": "2026-12-30T14:20:55.443Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-157833",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-157833",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/sched: fix rate estimator use-after-free when clearing NOLOCK\n\nqdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.\nWhen a lockless qdisc with per-CPU stats (such as pfifo_fast) is\nattached under a locked classful parent, gen_new_estimator() saves\nsch->cpu_bstats in est->cpu_bstats and arms est->timer, after which\nqdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.\n\nCreating the dangling estimator needs CAP_NET_ADMIN in a user/network\nnamespace:\n\n  tc qdisc add dev lo root handle 1: prio\n  tc qdisc add dev lo parent 1:1 estimator 250msec 500msec pfifo_fast\n\nest_timer() then reads the freed per-CPU stats on every tick. Because\nper-CPU memory is not KASAN-instrumented, those reads stay silent until\na freed dynamic per-CPU chunk is reclaimed and unmapped, at which point\nest_timer() faults in softirq context:\n\n  BUG: unable to handle page fault for address: ffffe8ffffa5dbc0\n  Oops: Oops: 0000 [#1] SMP KASAN NOPTI\n  RIP: 0010:gnet_stats_add_basic (net/core/gen_stats.c:139 net/core/gen_stats.c:160)\n  Call Trace:\n   <IRQ>\n   est_fetch_counters (net/core/gen_estimator.c:69)\n   est_timer (net/core/gen_estimator.c:83)\n   call_timer_fn (kernel/time/timer.c:1749)\n   __run_timers (kernel/time/timer.c:1800 kernel/time/timer.c:2375)\n   run_timer_softirq (kernel/time/timer.c:2387)\n   handle_softirqs (kernel/softirq.c:669)\n   __irq_exit_rcu (kernel/softirq.c:786)\n   sysvec_apic_timer_interrupt (arch/x86/kernel/apic/apic.c:1062)\n   </IRQ>\n  Kernel panic - not syncing: Fatal exception in interrupt\n\nPass the parent qdisc to qdisc_create() and clear NOLOCK right after\nqdisc_alloc(), so gen_new_estimator() sees sch->cpu_bstats as NULL and\nfalls back to &sch->bstats. Keep the check in qdisc_graft() for stable\ntrees predating commit bc50835e83f6 (\"net: sched: Disallow replacing of\nchild qdisc from one parent to another\").\n\nFound with an LLM-assisted code review (also reported earlier by Cen\nZhang) and reproduced in QEMU on an unmodified kernel. Tested with the\nreproducer in QEMU; tdc selftests were not run.",
-    "summaryJa": null,
-    "category": null,
+    "summaryJa": "Linuxカーネルのnet/schedサブシステムにおいて、qdiscの作成および移植処理の不備によりレートエスティメータで解放済みメモリ使用（use-after-free）の脆弱性が存在します。特権を持つユーザーが細工されたtcコマンドを実行することで、タイマー処理内でカーネルパニックを引き起こす可能性があります。",
+    "category": "other",
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-29T12:19:21.813Z",
-    "lastModifiedAt": "2026-12-29T12:19:21.813Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "lastModifiedAt": "2026-12-30T13:18:08.727Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-157805",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-157805",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nvdpa/mlx5: Bound the KLM count of the user MR\n\ncreate_user_mr() builds one indirect MKey that covers the whole vhost\nIOTLB. It fills each gap between two mappings with null KLMs, one per\nGiB, and never checks the total number of KLMs against the device\nlimit, MLX5_CAP_GEN(log_max_klm_list_size).\n\nWith a virtio-IOMMU the guest chooses the IOVAs: the VMM (QEMU)\nforwards each map the guest makes to the vhost-vDPA device. If the\nguest maps one page at IOVA 0 and one at IOVA 2^58, the driver needs\nmore than 2^28 KLMs. create_indirect_key() computes the buffer size in\nan int, which overflows: the driver allocates 336 bytes, and\nfill_indir() then writes 16 bytes per KLM, 4 GiB in total, far past\nthe end of the buffer.\n\nFor a huge gap the count is also wrong: the number of null KLMs of one\ngap does not fit in the int that holds it, and rounding the gap up to\nwhole GiB wraps.\n\nRefuse a map that needs more KLMs than the device supports, or more\nthan fit in a CREATE_MKEY command, before any key is created. A normal\nguest is unaffected: memory at 0-3 GiB and 4-68 GiB needs 68 KLMs.\n\nFound by an LLM code review agent auditing vhost-vDPA backends. We have\nno mlx5 hardware, so the fix is untested on it.",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": null,
-    "severity": null,
+    "summaryJa": "Linuxカーネルのvdpa/mlx5ドライバにおいて、ユーザーMRのKLM（Key List Memory）数制限に関する脆弱性が修正されました。ゲストOSが操作するIOVAにより極端に大きなギャップが生じた場合、バッファサイズの計算で整数オーバーフローが発生し、メモリ破壊を引き起こす可能性があります。対策として、デバイスがサポートする上限を超えるマップを拒否する検証処理が追加されました。",
+    "category": "other",
+    "cvssScore": 8.8,
+    "severity": "HIGH",
     "publishedAt": "2026-12-29T12:19:18.597Z",
-    "lastModifiedAt": "2026-12-29T12:19:18.597Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "lastModifiedAt": "2026-12-30T14:20:53.637Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-157802",
@@ -125,22 +112,22 @@
     "cvssScore": null,
     "severity": null,
     "publishedAt": "2026-12-29T12:19:18.173Z",
-    "lastModifiedAt": "2026-12-29T12:19:18.173Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "lastModifiedAt": "2026-12-30T13:18:08.087Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-157800",
     "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-157800",
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: close a subflow reset for a bad mapping\n\nAn MPTCP socket can stay in the ESTABLISHED state after MPTCP has reset\nits only subflow because of data with no valid mapping, and recv() and\nsend() then block with no error.\n\nIf data arrives with no valid mapping and a fallback to TCP is not\npossible, subflow_check_data_avail() resets the subflow: it moves the\nTCP socket to TCP_CLOSE with tcp_set_state() and sends a RST. The MPTCP\nworker then has to close the subflow in __mptcp_close_subflow(), and\nclosing the last subflow starts a timer that moves the MPTCP socket to\nTCP_CLOSE. But the worker only calls that function if the bit\nMPTCP_WORK_CLOSE_SUBFLOW is set, and this reset neither sets the bit nor\nschedules the worker.\n\nThe fix used here is to call subflow_sched_work_if_closed() after the\nreset, which sets the bit and schedules the worker. This also covers\nthe reset done after a bad checksum, when MP_FAIL cannot be used.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch,\nand with a new Packetdrill test: data without DSS while the fallback is\nnot possible, here because of out-of-order data at the MPTCP level.\nWithout this patch, the subflow was reset, but the MPTCP socket stayed\nestablished, with no subflow: read() returned EAGAIN and send() timed\nout, for good:\n\n  dss_drop_ooo_reset_server.pkt:30: runtime error in read call: Expected errno 107 (Transport endpoint is not connected) but got 11 (Resource temporarily unavailable)\n\n[ Add a Fixes tag. Commit message: how the issue was found, and its\n  symptoms. ]",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": null,
-    "severity": null,
+    "summaryJa": "LinuxカーネルのMPTCP実装において、有効なマッピングがないデータやチェックサムエラーによりサブフローがリセットされた際、ワーカーが正しくスケジュールされない問題があります。これにより、MPTCPソケットが確立状態のままになり、送受信がブロックされてタイムアウトやエラー応答の不整合を引き起こします。修正として、リセット後にサブフローのワークを適切にスケジュールする処理が追加されました。",
+    "category": "other",
+    "cvssScore": 7.5,
+    "severity": "HIGH",
     "publishedAt": "2026-12-29T12:19:17.927Z",
-    "lastModifiedAt": "2026-12-29T12:19:17.927Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
-    "llmStatus": "pending"
+    "lastModifiedAt": "2026-12-30T14:20:53.183Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-157799",
@@ -148,11 +135,11 @@
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: drop non-MP_JOIN cookie ACKs on PM listeners\n\nWith SYN cookies enabled, a port-based MPTCP signal endpoint can stop\naccepting new subflows until it is deleted.\n\nNobody calls accept() on the listener that the in-kernel path manager\nopens for such an endpoint, so it must create only MP_JOIN subflows,\nwhich never enter the accept queue. The listener is marked pm_listener,\nand since commit 3d041393ea8c (\"mptcp: prevent MPC handshake on\nport-based signal endpoints\") subflow_check_req() refuses a SYN with no\nMP_JOIN option on it. But a SYN cookie does not record the MPTCP option\nof the SYN, so mptcp_subflow_init_cookie_req() picks the kind of child\nfrom the options of the ACK, without looking at pm_listener:\n\n    ACK with a valid cookie and no MP_JOIN option\n      creates a plain TCP child, or an MPTCP one if it has MP_CAPABLE\n        which stays on the accept queue until the endpoint is deleted\n          once the queue is full, the listener drops MP_JOIN SYNs too\n\nThese children also hold a reference on the netns: since commit\n724ee40d2dda (\"mptcp: pm: don't let listeners pin their netns\"), they\nare what keeps it alive for ever once its last process is gone, unless\nsomebody deletes the endpoint, as noted by Clashiko on that commit.\n\nThe fix used here is to refuse an ACK with no MP_JOIN option on such a\nlistener in mptcp_subflow_init_cookie_req(), so that the request sock is\nfreed and the ACK is dropped.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\na client sent 1025 ACKs with valid SYN cookies and no MP_JOIN to the\nlistener of such an endpoint. Without this patch, its accept queue\nstayed full, and another client could not create its additional subflow,\neven 130 seconds later:\n\n  TCP: request_sock_subflow_v4: Possible SYN flooding on port 10.9.0.2:6666. Sending cookies.\n  [...]\n  C2         4.007  [130 s after C1 has gone] RESULT: subflows established 1, in SYN_SENT 1, the service works\n  --- V, after that try of C2\n      listener 10.9.0.2:6666 Recv-Q 1025 Send-Q 1024\n\nWith the same reproducer, adapted to delete the namespace of the\nlistener after a few of these ACKs, this namespace was not freed:\n\n  srv: listener of the endpoint: Recv-Q 4\n  srv: deleted, then NOT taken down after 60 s\n\n[ Shorter comment, the details are in the commit message. Commit\n  message: how the issue was found, its symptoms, and the netns pinned\n  by the queued children. ]",
     "summaryJa": null,
     "category": null,
-    "cvssScore": null,
-    "severity": null,
+    "cvssScore": 7.5,
+    "severity": "HIGH",
     "publishedAt": "2026-12-29T12:19:17.807Z",
-    "lastModifiedAt": "2026-12-29T12:19:17.807Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
+    "lastModifiedAt": "2026-12-30T14:20:52.977Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "pending"
   },
   {
@@ -165,7 +152,7 @@
     "severity": null,
     "publishedAt": "2026-12-29T12:19:17.547Z",
     "lastModifiedAt": "2026-12-29T12:19:17.547Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "pending"
   },
   {
@@ -174,11 +161,11 @@
     "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: stop resending data to a peer that fell back\n\nrecv() on an established MPTCP connection can silently return data that\nit has returned before, again and again, if the receiver falls back to\nTCP and the sender does not.\n\nWhile no DATA_ACK arrives, the MPTCP retransmit timer makes\nmptcp_sendmsg_frag() queue old data on the subflow again: either\nfragments from __mptcp_retrans(), or a zero window probe. That is only\ncorrect while the receiver reads the DSS mapping of these bytes and\ndrops them as duplicates: a receiver that has fallen back to TCP\ndelivers them as new data. But mptcp_incoming_options() ignores a bare\nACK, one with no MPTCP option, on a fully established subflow, so a\nsender that gets only bare ACKs from that receiver stays in MPTCP mode:\n\n    sender                            receiver\n    ======                            ========\n    send bytes N to M\n    (a middlebox removes the DSS)\n                                      no DSS: fall back\n                                      deliver N to M, send a bare ACK\n    no DATA_ACK, the timer expires\n    send bytes N to M again\n                                      deliver N to M again  <-- wrong\n                                      send a bare ACK\n\nThe fix used here is to:\n- reset the subflow, with the reason \"middlebox interference\", when\n  mptcp_sendmsg_frag() has more old data to queue and only bare ACKs\n  have acknowledged the old data queued so far. The test reads\n  old_data_pending, which the earlier commit \"mptcp: do not fallback\n  while old data is in flight\" sets when old data is queued. That commit\n  clears it when a segment with a DSS, other than an infinite mapping,\n  acknowledges old_data_end, the TCP sequence number after that data.\n  The reset is counted in FallbackFailed: the peer has likely fallen\n  back, but this side cannot\n- clear old_data_pending for a segment with any other MPTCP option too,\n  in mptcp_incoming_options(). An infinite mapping stays the exception\n- skip a zero window probe while the TCP retransmit queue of the subflow\n  holds data: the MPTCP retransmit timer, armed when a push leaves data\n  behind, tries again later\n- drop the segment in mptcp_incoming_options() if the push done when\n  processing its DATA_ACK resets the subflow: it is not queued on the\n  closed subflow then, as with a reset done earlier\n\nThis limits the repeats, but does not prevent the first one: data that\nwas new when it was first sent does not set old_data_pending, so its\nfirst MPTCP-level retransmission is still delivered twice by a peer that\nhas fallen back. After a failed MP_JOIN, more of the reinjected data can\nbe. The same is true for a zero window probe whose DSS is removed: a\npeer falling back on it delivers it as the next byte, then this byte\nagain, when it is sent as new data.\n\nA consequence: a peer still in MPTCP mode, whose options are removed on\nthe way back for a while only, recovered once the options came back.\nIts subflow is now reset as soon as more old data is due.\n\nThis issue has been found with the help of an LLM, and reproduced in a\nVM, with the reproducer shared with the original version of this patch:\nbetween two unmodified Linux hosts, nftables removing the MPTCP options\nin the middle of the transfer, so that only the receiver falls back.\nWithout this patch, the reader got the same data again and again, here\n65 MB more than once in 120 seconds:\n\n  receiver 127.514: READ-TOTAL outcome iii-repeat-or-gap bytes 68255744 of 8388608 missing 0 twice 65650688 [...]\n  [...] took 120.0 s end: limit: still data after 120 s\n\n[ Shorter comments, also in struct mptcp_subflow_context. No timer\n  arming when a probe is skipped: \"mptcp: arm the rtx timer if a push\n  leaves data behind\" already does it. Commit message: the first repeat\n  is still delivered, and a peer that loses its options for a while only\n  is now reset + how the issue was found, and its symptoms. C\n---truncated---",
     "summaryJa": null,
     "category": null,
-    "cvssScore": null,
-    "severity": null,
+    "cvssScore": 7.5,
+    "severity": "HIGH",
     "publishedAt": "2026-12-29T12:19:17.393Z",
-    "lastModifiedAt": "2026-12-29T12:19:17.393Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
+    "lastModifiedAt": "2026-12-30T14:20:52.557Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "pending"
   },
   {
@@ -191,7 +178,7 @@
     "severity": null,
     "publishedAt": "2026-12-29T12:19:08.727Z",
     "lastModifiedAt": "2026-12-29T12:19:08.727Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "pending"
   },
   {
@@ -204,8 +191,151 @@
     "severity": null,
     "publishedAt": "2026-12-29T12:19:06.360Z",
     "lastModifiedAt": "2026-12-29T12:19:06.360Z",
-    "fetchedAt": "2026-12-30T02:19:24.978Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-157695",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-157695",
+    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mremap: fix moving PUD leaves\n\npud_none_or_clear_bad() only really works on page tables. PUD leaves\nconfuse the check and make us clear the page table entry and print a\nwarning.\n\nSince commit aed877c2b4257 (\"device/dax: properly refcount device dax pages\nwhen mapping\"), this also leaks device-DAX folio references, mapcounts\nand RSS accounting, resulting in \"Bad rss-counter state\" warnings on exit.\n\nAllow PUD leaves in get_old_pud(). If a PUD leaf cannot be moved as a\nwhole or the move fails, split it. This unmaps it with proper accounting\ninstead of treating the leaf entry as a PMD table.\n\nKeep using pud_trans_huge() for now, in the future this code should be\ncleaned up to just check for PUD leaves.\n\nFix generated by an LLM and sent by Josef Bacik in private.\n\n[ david: fallthrough after splitting ]",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": null,
+    "severity": null,
+    "publishedAt": "2026-12-23T06:18:19.543Z",
+    "lastModifiedAt": "2026-12-23T06:18:19.543Z",
+    "fetchedAt": "2026-12-25T01:58:25.775Z",
+    "llmStatus": "failed"
+  },
+  {
+    "id": "CVE-2026-162840",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162840",
+    "descriptionEn": "BaaRai ARTEX before 0.7.3 contains a credential leak vulnerability in POST /api/llm/models that allows attackers to capture stored Anthropic x-api-key values by triggering cross-origin redirects. Attackers controlling a configured LLM gateway, DNS, or MITM position can return a 30x redirect to another host, causing pgListModels to replay stored profile API keys there.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-31T01:18:25.760Z",
+    "lastModifiedAt": "2026-12-31T01:18:25.917Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162837",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162837",
+    "descriptionEn": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete denylist in intercept/alwaysallow_denylist.go that allows prompt-injected agents to run arbitrary commands without approval. After an operator always-allows a harmless call to a program such as sort, split, install, ssh-agent, wget, sshpass, prlimit or setarch, attackers can abuse options like --compress-program or launcher arguments to bypass the LLM judge.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 4.8,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-31T01:18:25.170Z",
+    "lastModifiedAt": "2026-12-31T01:18:25.333Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162835",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162835",
+    "descriptionEn": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending them as shell_send hex bytes. Attackers using prompt injection from scanned targets can steer the agent to execute denied commands via hex input, Monitor, or shell_open, since argv and quote decoding apply only to Bash.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 4.8,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-31T01:18:24.757Z",
+    "lastModifiedAt": "2026-12-31T01:18:24.920Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162824",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162824",
+    "descriptionEn": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete fix for an argv interception bypass, because the argv matcher does not unwrap the sg and tmux command runners. A prompt-injected agent can run restricted programs through sg -c or tmux run-shell, which escape operator deny or ask rules because the LLM judge is off by default.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 4.8,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-31T01:18:22.120Z",
+    "lastModifiedAt": "2026-12-31T01:18:22.277Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162817",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162817",
+    "descriptionEn": "BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other tasks because traffic tools query without a task_id filter. Attackers can use prompt injection from a scanned target to make an agent call traffic_search and traffic_get, retrieving another task's custom-tool secret headers and bodies.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 6.5,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-31T01:18:20.687Z",
+    "lastModifiedAt": "2026-12-31T01:18:20.843Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162813",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162813",
+    "descriptionEn": "BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability because httpToolHasSecrets ignores credentials in custom HTTP tool URL userinfo, bypassing fixed-origin pinning and masking. Attackers using prompt injection can steer a parameterized host to receive Basic auth credentials, while the console tool list displays the password in clear text.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 4.7,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-31T01:18:19.810Z",
+    "lastModifiedAt": "2026-12-31T01:18:20.010Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162806",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162806",
+    "descriptionEn": "BaaRai ARTEX from 0.7.0 before 0.7.2 contains a symlink-based sandbox escape in ask_operator that allows compromised task workers to read root-owned panel files. Attackers using indirect prompt injection can symlink the run directory to / and invoke ask_operator to copy /proc/1/environ or jwt.key into uploads, enabling admin JWT forgery and runner control.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 7.4,
+    "severity": "HIGH",
+    "publishedAt": "2026-12-31T01:18:18.437Z",
+    "lastModifiedAt": "2026-12-31T01:18:18.593Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162457",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162457",
+    "descriptionEn": "RedAmon 2.1.0 before 8.2.1 contains an improper link resolution vulnerability in the CodeFix navigation tools github_find_references, github_find_definition and github_repo_map that allows attackers to read files outside the repository. Attackers controlling a processed repository can commit symlinks to /proc/self/environ or other container files, leaking credentials like INTERNAL_API_KEY, NEO4J_PASSWORD and DATABASE_URL into the LLM context.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-30T12:19:36.157Z",
+    "lastModifiedAt": "2026-12-30T16:19:20.643Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-162452",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-162452",
+    "descriptionEn": "Zaneris Passenger 0.5.0 before 0.5.12 contains a read-only bypass vulnerability in the MCP database tool, where SqlText misparses bracketed parameter names in SQLite statements. Attackers using prompt injection can make agents hide extra statements, including run-time ATTACH, to read outside databases, create files, or modify DuckDB databases.",
+    "summaryJa": null,
+    "category": null,
+    "cvssScore": 5.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-30T12:19:34.003Z",
+    "lastModifiedAt": "2026-12-30T12:19:34.003Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "pending"
+  },
+  {
+    "id": "CVE-2026-160849",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160849",
+    "descriptionEn": "browser-use through 1.0.12 contains an allowlist bypass vulnerability in the wildcard host matching of allowed_domains and prohibited_domains, where fnmatch-based patterns let * cross domain-label boundaries. Attackers who steer agent navigation via prompt injection, links, or redirects can reach attacker-controlled hosts like good.com.evil.com that the allowlist accepts.",
+    "summaryJa": "browser-useの1.0.12までのバージョンにおいて、allowed_domainsおよびprohibited_domainsのワイルドカードホストマッチングに許可リストバイパスの脆弱性が存在します。fnmatchベースのパターンにより、攻撃者はプロンプトインジェクションなどを通じて意図しない外部ドメインへのアクセス誘導が可能となります。",
+    "category": "ai-library",
+    "cvssScore": 4.3,
+    "severity": "MEDIUM",
+    "publishedAt": "2026-12-28T16:19:55.190Z",
+    "lastModifiedAt": "2026-12-28T21:18:22.343Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
+    "llmStatus": "ok"
   },
   {
     "id": "CVE-2026-160468",
@@ -765,19 +895,6 @@
     "lastModifiedAt": "2026-12-23T19:18:23.493Z",
     "fetchedAt": "2026-12-25T01:58:25.775Z",
     "llmStatus": "ok"
-  },
-  {
-    "id": "CVE-2026-157695",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-157695",
-    "descriptionEn": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mremap: fix moving PUD leaves\n\npud_none_or_clear_bad() only really works on page tables. PUD leaves\nconfuse the check and make us clear the page table entry and print a\nwarning.\n\nSince commit aed877c2b4257 (\"device/dax: properly refcount device dax pages\nwhen mapping\"), this also leaks device-DAX folio references, mapcounts\nand RSS accounting, resulting in \"Bad rss-counter state\" warnings on exit.\n\nAllow PUD leaves in get_old_pud(). If a PUD leaf cannot be moved as a\nwhole or the move fails, split it. This unmaps it with proper accounting\ninstead of treating the leaf entry as a PMD table.\n\nKeep using pud_trans_huge() for now, in the future this code should be\ncleaned up to just check for PUD leaves.\n\nFix generated by an LLM and sent by Josef Bacik in private.\n\n[ david: fallthrough after splitting ]",
-    "summaryJa": null,
-    "category": null,
-    "cvssScore": null,
-    "severity": null,
-    "publishedAt": "2026-12-23T06:18:19.543Z",
-    "lastModifiedAt": "2026-12-23T06:18:19.543Z",
-    "fetchedAt": "2026-12-25T01:58:25.775Z",
-    "llmStatus": "failed"
   },
   {
     "id": "CVE-2026-157623",
@@ -9238,8 +9355,8 @@
     "cvssScore": 9.1,
     "severity": "CRITICAL",
     "publishedAt": "2026-07-09T22:17:09.363Z",
-    "lastModifiedAt": "2026-10-25T15:10:00.147Z",
-    "fetchedAt": "2026-10-25T23:39:12.065Z",
+    "lastModifiedAt": "2026-12-30T03:25:42.300Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "ok"
   },
   {
@@ -9407,8 +9524,8 @@
     "cvssScore": 9.1,
     "severity": "CRITICAL",
     "publishedAt": "2026-07-07T21:17:29.007Z",
-    "lastModifiedAt": "2026-10-25T20:10:00.147Z",
-    "fetchedAt": "2026-10-25T23:39:12.065Z",
+    "lastModifiedAt": "2026-12-30T03:25:45.827Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "ok"
   },
   {
@@ -11006,8 +11123,8 @@
     "cvssScore": 9.1,
     "severity": "CRITICAL",
     "publishedAt": "2026-05-18T15:16:25.827Z",
-    "lastModifiedAt": "2026-10-14T20:10:00.190Z",
-    "fetchedAt": "2026-10-15T23:58:09.925Z",
+    "lastModifiedAt": "2026-12-30T03:23:58.973Z",
+    "fetchedAt": "2026-12-31T02:00:54.839Z",
     "llmStatus": "ok"
   },
   {
